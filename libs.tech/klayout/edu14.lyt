@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<technology>
+  <name>edu14</name>
+  <description>EDU14 synthetic LEF/DEF abstracts; not manufacturing layout</description>
+  <dbu>0.001</dbu>
+  <base-path />
+  <layer-properties_file>edu14.lyp</layer-properties_file>
+  <add-other-layers>true</add-other-layers>
+  <reader-options>
+    <lefdef>
+      <read-all-layers>false</read-all-layers>
+      <layer-map>layer_map('met1 : 1/0';'via1 : 2/0';'met2 : 3/0';'via2 : 4/0';'met3 : 5/0';'via3 : 6/0';'met4 : 7/0';'via4 : 8/0';'met5 : 9/0';'via5 : 10/0';'met6 : 11/0';'via6 : 12/0';'met7 : 13/0';'via7 : 14/0';'met8 : 15/0';'via8 : 16/0';'met9 : 17/0';'via9 : 18/0';'met10 : 19/0';'via10 : 20/0';'met11 : 21/0';'via11 : 22/0';'met12 : 23/0';'via12 : 24/0';'met13 : 25/0';'via13 : 26/0';'met14 : 27/0';'via14 : 28/0';'met15 : 29/0';'OUTLINE : 1000/0';'PLACEMENT_BLK : 1001/0';'REGIONS : 1002/0')</layer-map>
+      <dbu>0.001</dbu>
+      <produce-cell-outlines>true</produce-cell-outlines>
+      <cell-outline-layer>OUTLINE</cell-outline-layer>
+      <produce-via-geometry>true</produce-via-geometry>
+      <via_geometry-datatype-string>0</via_geometry-datatype-string>
+      <via_geometry-suffix-string />
+      <produce-routing>true</produce-routing>
+      <routing-datatype-string>0</routing-datatype-string>
+      <routing-suffix-string />
+      <produce-special-routing>true</produce-special-routing>
+      <special-routing-datatype-string>0</special-routing-datatype-string>
+      <special-routing-suffix-string />
+      <produce-pins>true</produce-pins>
+      <pins-datatype-string>1</pins-datatype-string>
+      <produce-lef-pins>true</produce-lef-pins>
+      <lef_pins-datatype-string>1</lef_pins-datatype-string>
+      <produce-labels>true</produce-labels>
+      <labels-datatype>2</labels-datatype>
+      <produce-lef-labels>true</produce-lef-labels>
+      <lef-labels-datatype>2</lef-labels-datatype>
+      <produce-obstructions>true</produce-obstructions>
+      <obstructions-datatype>3</obstructions-datatype>
+      <produce-blockages>true</produce-blockages>
+      <blockages-datatype>4</blockages-datatype>
+      <produce-fills>true</produce-fills>
+      <fills-datatype-string>5</fills-datatype-string>
+      <read-lef-with-def>true</read-lef-with-def>
+      <lef-files>../../libs.tech/openroad/edu14_tech.lef</lef-files>
+      <lef-files>../../libs.ref/edu14_sc/lef/edu14_sc.lef</lef-files>
+    </lefdef>
+  </reader-options>
+</technology>

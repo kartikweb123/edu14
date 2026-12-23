@@ -1,0 +1,384 @@
+
+import json
+from pathlib import Path
+
+from cell_geometry import cell_area_um2
+
+ROOT = Path(__file__).resolve().parents[1]
+
+OUTPUT = (
+    ROOT / "libs.ref/edu14_sc/lib"
+    / "edu14_sc__tt_025C_0v80.lib"
+)
+
+cells = json.loads(
+    (ROOT / "tech/cells.json").read_text()
+)["cells"]
+
+SLEWS = [0.010, 0.025, 0.050, 0.100, 0.200]
+LOADS = [0.001, 0.005, 0.010, 0.025, 0.050]
+
+lines = []
+
+
+def emit(text="", level=0):
+    lines.append("    " * level + text)
+
+
+def numbers(values):
+    return ", ".join(f"{v:.6f}" for v in values)
+
+
+def table(name, template, xs, ys, function, level):
+    emit(f"{name} ({template}) {{", level)
+
+    emit(f'index_1 ("{numbers(xs)}");', level + 1)
+    emit(f'index_2 ("{numbers(ys)}");', level + 1)
+
+    emit("values (", level + 1)
+
+    for i, x in enumerate(xs):
+        values = [function(x, y) for y in ys]
+        suffix = "," if i < len(xs) - 1 else ""
+
+        emit(
+            f'"{numbers(values)}"{suffix}',
+            level + 2,
+        )
+
+    emit(");", level + 1)
+    emit("}", level)
+
+
+def delay_tables(cell, level):
+    d = cell["delay_ns"]
+    x = cell["strength"]
+    clock_buffer = cell.get("clock_buffer", False)
+
+    table(
+        "cell_rise", "delay_template",
+        SLEWS, LOADS,
+        lambda s, c: d + 0.15*s + 1.2*c/x,
+        level,
+    )
+
+    table(
+        "cell_fall", "delay_template",
+        SLEWS, LOADS,
+        lambda s, c: (d if clock_buffer else 0.9*d) + 0.15*s + 1.2*c/x,
+        level,
+    )
+
+    table(
+        "rise_transition", "delay_template",
+        SLEWS, LOADS,
+        lambda s, c: 0.008 + 0.35*s + 1.5*c/x,
+        level,
+    )
+
+    table(
+        "fall_transition", "delay_template",
+        SLEWS, LOADS,
+        lambda s, c: (0.008 if clock_buffer else 0.007) + 0.35*s + 1.5*c/x,
+        level,
+    )
+
+
+def constraint_tables(base, level):
+    table(
+        "rise_constraint", "constraint_template",
+        SLEWS, SLEWS,
+        lambda c, d: base + 0.10*d + 0.05*c,
+        level,
+    )
+
+    table(
+        "fall_constraint", "constraint_template",
+        SLEWS, SLEWS,
+        lambda c, d: base + 0.08*d + 0.05*c,
+        level,
+    )
+
+
+def timing_sense(cell, pin):
+    family = cell["family"]
+
+    if family == "INV":
+        return "negative_unate"
+
+    if family in ("BUF", "CLKBUF"):
+        return "positive_unate"
+
+    if family.startswith(("NAND", "NOR")):
+        return "negative_unate"
+
+    if family.startswith(("AND", "OR")):
+        return "positive_unate"
+
+    if family.startswith("MUX"):
+        if pin.startswith("A"):
+            return "positive_unate"
+
+    return "non_unate"
+
+
+def input_capacitance(cell, pin):
+    strength = cell["strength"]
+
+    if cell["kind"] != "sequential":
+        return 0.002 * strength
+
+    bits = cell["bits"]
+
+    if pin == "CLK":
+        return (
+            0.004
+            * (1 + 0.65 * (bits - 1))
+            * (1 + 0.15 * (strength - 1))
+        )
+
+    if pin == "SE":
+        return 0.002 * bits
+
+    return 0.003 * strength
+
+
+# Library header.
+emit("library (edu14_sc__tt_025C_0v80) {")
+
+attributes = [
+    'technology (cmos);',
+    'delay_model : table_lookup;',
+    'time_unit : "1ns";',
+    'voltage_unit : "1V";',
+    'current_unit : "1mA";',
+    'pulling_resistance_unit : "1kohm";',
+    'leakage_power_unit : "1nW";',
+    'capacitive_load_unit (1, pf);',
+    'nom_process : 1.0;',
+    'nom_voltage : 0.8;',
+    'nom_temperature : 25;',
+    'voltage_map (VDD, 0.8);',
+    'voltage_map (VSS, 0.0);',
+    'input_threshold_pct_rise : 50.0;',
+    'input_threshold_pct_fall : 50.0;',
+    'output_threshold_pct_rise : 50.0;',
+    'output_threshold_pct_fall : 50.0;',
+    'slew_lower_threshold_pct_rise : 20.0;',
+    'slew_lower_threshold_pct_fall : 20.0;',
+    'slew_upper_threshold_pct_rise : 80.0;',
+    'slew_upper_threshold_pct_fall : 80.0;',
+    'slew_derate_from_library : 1.0;',
+    'default_input_pin_cap : 0.002;',
+    'default_max_transition : 0.200;',
+    'default_max_fanout : 8.0;',
+]
+
+for attribute in attributes:
+    emit(attribute, 1)
+
+emit()
+
+emit("operating_conditions (tt_025C_0v80) {", 1)
+emit("process : 1.0;", 2)
+emit("voltage : 0.8;", 2)
+emit("temperature : 25;", 2)
+emit("}", 1)
+
+emit("default_operating_conditions : tt_025C_0v80;", 1)
+emit()
+
+# NLDM delay template.
+emit("lu_table_template (delay_template) {", 1)
+emit("variable_1 : input_net_transition;", 2)
+emit("variable_2 : total_output_net_capacitance;", 2)
+emit(f'index_1 ("{numbers(SLEWS)}");', 2)
+emit(f'index_2 ("{numbers(LOADS)}");', 2)
+emit("}", 1)
+
+# Setup and hold template.
+emit("lu_table_template (constraint_template) {", 1)
+emit("variable_1 : related_pin_transition;", 2)
+emit("variable_2 : constrained_pin_transition;", 2)
+emit(f'index_1 ("{numbers(SLEWS)}");', 2)
+emit(f'index_2 ("{numbers(SLEWS)}");', 2)
+emit("}", 1)
+
+emit()
+
+count = 0
+
+for cell in cells:
+    kind = cell["kind"]
+
+    if kind == "physical":
+        continue
+
+    count += 1
+
+    emit(f'cell ({cell["name"]}) {{', 1)
+    emit(f"area : {cell_area_um2(cell):.8f};", 2)
+
+    for supply, pg_type in [("VDD", "primary_power"), ("VSS", "primary_ground")]:
+        emit(f"pg_pin ({supply}) {{", 2)
+        emit(f'voltage_name : "{supply}";', 3)
+        emit(f"pg_type : {pg_type};", 3)
+        emit("}", 2)
+    if cell.get("clock_buffer", False):
+        emit("is_clock_cell : true;", 2)
+    if cell.get("clock_buffer", False) or kind == "clock_gating":
+        emit(f'cell_leakage_power : {cell["strength"]:.6f};', 2)
+
+    if cell.get("dont_use", False):
+        emit("dont_use : true;", 2)
+
+    if kind == "clock_gating":
+        emit('clock_gating_integrated_cell : "latch_posedge";', 2)
+        enable = cell["enable"]
+        if cell["test_enable"]:
+            enable += f' | {cell["test_enable"]}'
+
+        emit("latch (IQ, IQN) {", 2)
+        emit('enable : "!CLK";', 3)
+        emit(f'data_in : "{enable}";', 3)
+        emit("}", 2)
+
+    # Sequential state definitions.
+    if kind == "sequential":
+        for i, data in enumerate(cell["data_pins"]):
+            next_state = data
+
+            if cell["scan"]:
+                scan_data = "SI" if i == 0 else f"IQ{i-1}"
+
+                next_state = (
+                    f"(!SE & {data}) | "
+                    f"(SE & {scan_data})"
+                )
+
+            emit(f"ff (IQ{i}, IQN{i}) {{", 2)
+            emit('clocked_on : "CLK";', 3)
+            emit(f'next_state : "{next_state}";', 3)
+            emit("}", 2)
+
+    # Input pins.
+    for pin in cell["inputs"]:
+        emit(f"pin ({pin}) {{", 2)
+        emit("direction : input;", 3)
+        emit('related_power_pin : "VDD";', 3)
+        emit('related_ground_pin : "VSS";', 3)
+
+        cap = input_capacitance(cell, pin)
+        emit(f"capacitance : {cap:.8f};", 3)
+
+        if pin == cell.get("clock", "CLK"):
+            emit("clock : true;", 3)
+
+        if kind == "clock_gating":
+            if pin == cell["clock"]:
+                attribute = "clock_gate_clock_pin"
+            elif pin == cell["enable"]:
+                attribute = "clock_gate_enable_pin"
+            else:
+                attribute = "clock_gate_test_pin"
+            emit(f"{attribute} : true;", 3)
+
+        # Setup and hold constraints.
+        if kind in ("sequential", "clock_gating") and pin != "CLK":
+            for timing_type, key in [
+                ("setup_rising", "setup_ns"),
+                ("hold_rising", "hold_ns"),
+            ]:
+                emit("timing () {", 3)
+                emit('related_pin : "CLK";', 4)
+                emit(f"timing_type : {timing_type};", 4)
+
+                constraint_tables(cell[key], 4)
+
+                emit("}", 3)
+
+        emit("}", 2)
+
+    # Output pins.
+    for i, pin in enumerate(cell["outputs"]):
+        emit(f"pin ({pin}) {{", 2)
+        emit("direction : output;", 3)
+        emit('related_power_pin : "VDD";', 3)
+        emit('related_ground_pin : "VSS";', 3)
+        emit("max_transition : 0.200;", 3)
+
+        if kind == "clock_gating":
+            emit("clock_gate_out_pin : true;", 3)
+
+        if kind == "sequential":
+            function = f"IQ{i}"
+        else:
+            function = cell["functions"][pin]
+
+        emit(f'function : "{function}";', 3)
+
+        if cell.get("clock_buffer", False) or kind == "clock_gating":
+            # Synthetic energy/transition in library-derived mW*ns = pJ.
+            # Not measured internal-power characterization.
+            related = cell["clock"]
+            emit("internal_power () {", 3)
+            emit(f'related_pin : "{related}";', 4)
+            for edge in ("rise", "fall"):
+                emit(f"{edge}_power (scalar) {{", 4)
+                emit(f'values ("{0.001 * cell["strength"]:.6f}");', 5)
+                emit("}", 4)
+            emit("}", 3)
+
+        emit(
+            f'max_capacitance : '
+            f'{0.050 * cell["strength"]:.6f};',
+            3,
+        )
+
+        if kind == "combinational":
+            for related in cell["inputs"]:
+                emit("timing () {", 3)
+                emit(f'related_pin : "{related}";', 4)
+                emit("timing_type : combinational;", 4)
+
+                sense = timing_sense(cell, related)
+                emit(f"timing_sense : {sense};", 4)
+
+                delay_tables(cell, 4)
+
+                emit("}", 3)
+
+        elif kind == "clock_gating":
+            emit("timing () {", 3)
+            emit('related_pin : "CLK";', 4)
+            emit("timing_type : combinational;", 4)
+            emit("timing_sense : positive_unate;", 4)
+            delay_tables(cell, 4)
+            emit("}", 3)
+
+        elif kind == "sequential":
+            emit("timing () {", 3)
+            emit('related_pin : "CLK";', 4)
+            emit("timing_type : rising_edge;", 4)
+            emit("timing_sense : non_unate;", 4)
+
+            delay_tables(cell, 4)
+
+            emit("}", 3)
+
+        emit("}", 2)
+
+    emit("}", 1)
+    emit()
+
+emit("}")
+
+assert count == 145
+
+OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+OUTPUT.write_text("\n".join(lines) + "\n")
+
+print(f"Generated {count} Liberty cells")
+print(f"Output: {OUTPUT}")
+print("EDU14 LIBERTY GENERATION PASS")
+

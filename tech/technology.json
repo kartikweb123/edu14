@@ -1,0 +1,41 @@
+{
+    "name": "edu14",
+    "version": "2.0",
+    "technology": {
+        "node_nm": 14,
+        "nominal_voltage": 0.8,
+        "nominal_temperature_c": 25,
+        "dbu_per_micron": 1000,
+        "manufacturing_grid_nm": 1
+    },
+    "device": {
+        "type": "FinFET",
+        "contacted_gate_pitch_nm": 80,
+        "fin_pitch_nm": 48
+    },
+    "standard_cell": {
+        "site_name": "edu14_sc_site",
+        "site_width_nm": 80,
+        "cell_height_nm": 576,
+        "track_count": 9,
+        "power_rail_layer": "met1",
+        "power_rail_width_nm": 48,
+        "signal_pin_layer": "met3",
+        "signal_pin_width_nm": 64,
+        "signal_pin_height_nm": 192,
+        "signal_pin_center_spacing_nm": 160
+    },
+    "routing": {
+        "signal_min_layer": "met3",
+        "signal_max_layer": "met10",
+        "clock_min_layer": "met3",
+        "clock_max_layer": "met13",
+        "global_power_layers": [
+            "met14",
+            "met15"
+        ]
+    },
+    "electrical": {
+        "effective_metal_resistivity_nohm_m": 40
+    }
+}

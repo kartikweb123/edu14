@@ -1,0 +1,3322 @@
+{
+    "cells": [
+        {
+            "name": "INV_X1",
+            "family": "INV",
+            "kind": "combinational",
+            "strength": 1,
+            "sites": 3,
+            "inputs": [
+                "A"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!A"
+            },
+            "delay_ns": 0.015
+        },
+        {
+            "name": "INV_X2",
+            "family": "INV",
+            "kind": "combinational",
+            "strength": 2,
+            "sites": 4,
+            "inputs": [
+                "A"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!A"
+            },
+            "delay_ns": 0.015
+        },
+        {
+            "name": "INV_X4",
+            "family": "INV",
+            "kind": "combinational",
+            "strength": 4,
+            "sites": 6,
+            "inputs": [
+                "A"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!A"
+            },
+            "delay_ns": 0.015
+        },
+        {
+            "name": "INV_X8",
+            "family": "INV",
+            "kind": "combinational",
+            "strength": 8,
+            "sites": 10,
+            "inputs": [
+                "A"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!A"
+            },
+            "delay_ns": 0.015
+        },
+        {
+            "name": "INV_X12",
+            "family": "INV",
+            "kind": "combinational",
+            "strength": 12,
+            "sites": 14,
+            "inputs": [
+                "A"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!A"
+            },
+            "delay_ns": 0.015
+        },
+        {
+            "name": "INV_X16",
+            "family": "INV",
+            "kind": "combinational",
+            "strength": 16,
+            "sites": 18,
+            "inputs": [
+                "A"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!A"
+            },
+            "delay_ns": 0.015
+        },
+        {
+            "name": "INV_X20",
+            "family": "INV",
+            "kind": "combinational",
+            "strength": 20,
+            "sites": 22,
+            "inputs": [
+                "A"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!A"
+            },
+            "delay_ns": 0.015
+        },
+        {
+            "name": "BUF_X1",
+            "family": "BUF",
+            "kind": "combinational",
+            "strength": 1,
+            "sites": 3,
+            "inputs": [
+                "A"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A"
+            },
+            "delay_ns": 0.02
+        },
+        {
+            "name": "BUF_X2",
+            "family": "BUF",
+            "kind": "combinational",
+            "strength": 2,
+            "sites": 4,
+            "inputs": [
+                "A"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A"
+            },
+            "delay_ns": 0.02
+        },
+        {
+            "name": "BUF_X4",
+            "family": "BUF",
+            "kind": "combinational",
+            "strength": 4,
+            "sites": 6,
+            "inputs": [
+                "A"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A"
+            },
+            "delay_ns": 0.02
+        },
+        {
+            "name": "BUF_X8",
+            "family": "BUF",
+            "kind": "combinational",
+            "strength": 8,
+            "sites": 10,
+            "inputs": [
+                "A"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A"
+            },
+            "delay_ns": 0.02
+        },
+        {
+            "name": "BUF_X12",
+            "family": "BUF",
+            "kind": "combinational",
+            "strength": 12,
+            "sites": 14,
+            "inputs": [
+                "A"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A"
+            },
+            "delay_ns": 0.02
+        },
+        {
+            "name": "BUF_X16",
+            "family": "BUF",
+            "kind": "combinational",
+            "strength": 16,
+            "sites": 18,
+            "inputs": [
+                "A"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A"
+            },
+            "delay_ns": 0.02
+        },
+        {
+            "name": "BUF_X20",
+            "family": "BUF",
+            "kind": "combinational",
+            "strength": 20,
+            "sites": 22,
+            "inputs": [
+                "A"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A"
+            },
+            "delay_ns": 0.02
+        },
+        {
+            "name": "CLKBUF_X12",
+            "family": "CLKBUF",
+            "kind": "combinational",
+            "strength": 12,
+            "sites": 14,
+            "inputs": [
+                "A"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A"
+            },
+            "clock": "A",
+            "clock_outputs": [
+                "Y"
+            ],
+            "clock_buffer": true,
+            "dont_use": true,
+            "delay_ns": 0.02
+        },
+        {
+            "name": "CLKBUF_X20",
+            "family": "CLKBUF",
+            "kind": "combinational",
+            "strength": 20,
+            "sites": 22,
+            "inputs": [
+                "A"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A"
+            },
+            "clock": "A",
+            "clock_outputs": [
+                "Y"
+            ],
+            "clock_buffer": true,
+            "dont_use": true,
+            "delay_ns": 0.02
+        },
+        {
+            "name": "CLKBUF_X24",
+            "family": "CLKBUF",
+            "kind": "combinational",
+            "strength": 24,
+            "sites": 26,
+            "inputs": [
+                "A"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A"
+            },
+            "clock": "A",
+            "clock_outputs": [
+                "Y"
+            ],
+            "clock_buffer": true,
+            "dont_use": true,
+            "delay_ns": 0.02
+        },
+        {
+            "name": "NAND2_X1",
+            "family": "NAND2",
+            "kind": "combinational",
+            "strength": 1,
+            "sites": 4,
+            "inputs": [
+                "A",
+                "B"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!(A & B)"
+            },
+            "delay_ns": 0.02
+        },
+        {
+            "name": "NAND2_X2",
+            "family": "NAND2",
+            "kind": "combinational",
+            "strength": 2,
+            "sites": 6,
+            "inputs": [
+                "A",
+                "B"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!(A & B)"
+            },
+            "delay_ns": 0.02
+        },
+        {
+            "name": "NAND2_X4",
+            "family": "NAND2",
+            "kind": "combinational",
+            "strength": 4,
+            "sites": 10,
+            "inputs": [
+                "A",
+                "B"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!(A & B)"
+            },
+            "delay_ns": 0.02
+        },
+        {
+            "name": "NAND2_X8",
+            "family": "NAND2",
+            "kind": "combinational",
+            "strength": 8,
+            "sites": 18,
+            "inputs": [
+                "A",
+                "B"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!(A & B)"
+            },
+            "delay_ns": 0.02
+        },
+        {
+            "name": "NAND3_X1",
+            "family": "NAND3",
+            "kind": "combinational",
+            "strength": 1,
+            "sites": 5,
+            "inputs": [
+                "A",
+                "B",
+                "C"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!(A & B & C)"
+            },
+            "delay_ns": 0.025
+        },
+        {
+            "name": "NAND3_X2",
+            "family": "NAND3",
+            "kind": "combinational",
+            "strength": 2,
+            "sites": 8,
+            "inputs": [
+                "A",
+                "B",
+                "C"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!(A & B & C)"
+            },
+            "delay_ns": 0.025
+        },
+        {
+            "name": "NAND3_X4",
+            "family": "NAND3",
+            "kind": "combinational",
+            "strength": 4,
+            "sites": 14,
+            "inputs": [
+                "A",
+                "B",
+                "C"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!(A & B & C)"
+            },
+            "delay_ns": 0.025
+        },
+        {
+            "name": "NAND3_X8",
+            "family": "NAND3",
+            "kind": "combinational",
+            "strength": 8,
+            "sites": 26,
+            "inputs": [
+                "A",
+                "B",
+                "C"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!(A & B & C)"
+            },
+            "delay_ns": 0.025
+        },
+        {
+            "name": "NAND4_X1",
+            "family": "NAND4",
+            "kind": "combinational",
+            "strength": 1,
+            "sites": 6,
+            "inputs": [
+                "A",
+                "B",
+                "C",
+                "D"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!(A & B & C & D)"
+            },
+            "delay_ns": 0.03
+        },
+        {
+            "name": "NAND4_X2",
+            "family": "NAND4",
+            "kind": "combinational",
+            "strength": 2,
+            "sites": 10,
+            "inputs": [
+                "A",
+                "B",
+                "C",
+                "D"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!(A & B & C & D)"
+            },
+            "delay_ns": 0.03
+        },
+        {
+            "name": "NAND4_X4",
+            "family": "NAND4",
+            "kind": "combinational",
+            "strength": 4,
+            "sites": 18,
+            "inputs": [
+                "A",
+                "B",
+                "C",
+                "D"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!(A & B & C & D)"
+            },
+            "delay_ns": 0.03
+        },
+        {
+            "name": "NAND4_X8",
+            "family": "NAND4",
+            "kind": "combinational",
+            "strength": 8,
+            "sites": 34,
+            "inputs": [
+                "A",
+                "B",
+                "C",
+                "D"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!(A & B & C & D)"
+            },
+            "delay_ns": 0.03
+        },
+        {
+            "name": "NOR2_X1",
+            "family": "NOR2",
+            "kind": "combinational",
+            "strength": 1,
+            "sites": 4,
+            "inputs": [
+                "A",
+                "B"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!(A | B)"
+            },
+            "delay_ns": 0.025
+        },
+        {
+            "name": "NOR2_X2",
+            "family": "NOR2",
+            "kind": "combinational",
+            "strength": 2,
+            "sites": 6,
+            "inputs": [
+                "A",
+                "B"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!(A | B)"
+            },
+            "delay_ns": 0.025
+        },
+        {
+            "name": "NOR2_X4",
+            "family": "NOR2",
+            "kind": "combinational",
+            "strength": 4,
+            "sites": 10,
+            "inputs": [
+                "A",
+                "B"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!(A | B)"
+            },
+            "delay_ns": 0.025
+        },
+        {
+            "name": "NOR2_X8",
+            "family": "NOR2",
+            "kind": "combinational",
+            "strength": 8,
+            "sites": 18,
+            "inputs": [
+                "A",
+                "B"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!(A | B)"
+            },
+            "delay_ns": 0.025
+        },
+        {
+            "name": "NOR3_X1",
+            "family": "NOR3",
+            "kind": "combinational",
+            "strength": 1,
+            "sites": 5,
+            "inputs": [
+                "A",
+                "B",
+                "C"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!(A | B | C)"
+            },
+            "delay_ns": 0.030000000000000002
+        },
+        {
+            "name": "NOR3_X2",
+            "family": "NOR3",
+            "kind": "combinational",
+            "strength": 2,
+            "sites": 8,
+            "inputs": [
+                "A",
+                "B",
+                "C"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!(A | B | C)"
+            },
+            "delay_ns": 0.030000000000000002
+        },
+        {
+            "name": "NOR3_X4",
+            "family": "NOR3",
+            "kind": "combinational",
+            "strength": 4,
+            "sites": 14,
+            "inputs": [
+                "A",
+                "B",
+                "C"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!(A | B | C)"
+            },
+            "delay_ns": 0.030000000000000002
+        },
+        {
+            "name": "NOR3_X8",
+            "family": "NOR3",
+            "kind": "combinational",
+            "strength": 8,
+            "sites": 26,
+            "inputs": [
+                "A",
+                "B",
+                "C"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!(A | B | C)"
+            },
+            "delay_ns": 0.030000000000000002
+        },
+        {
+            "name": "NOR4_X1",
+            "family": "NOR4",
+            "kind": "combinational",
+            "strength": 1,
+            "sites": 6,
+            "inputs": [
+                "A",
+                "B",
+                "C",
+                "D"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!(A | B | C | D)"
+            },
+            "delay_ns": 0.035
+        },
+        {
+            "name": "NOR4_X2",
+            "family": "NOR4",
+            "kind": "combinational",
+            "strength": 2,
+            "sites": 10,
+            "inputs": [
+                "A",
+                "B",
+                "C",
+                "D"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!(A | B | C | D)"
+            },
+            "delay_ns": 0.035
+        },
+        {
+            "name": "NOR4_X4",
+            "family": "NOR4",
+            "kind": "combinational",
+            "strength": 4,
+            "sites": 18,
+            "inputs": [
+                "A",
+                "B",
+                "C",
+                "D"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!(A | B | C | D)"
+            },
+            "delay_ns": 0.035
+        },
+        {
+            "name": "NOR4_X8",
+            "family": "NOR4",
+            "kind": "combinational",
+            "strength": 8,
+            "sites": 34,
+            "inputs": [
+                "A",
+                "B",
+                "C",
+                "D"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!(A | B | C | D)"
+            },
+            "delay_ns": 0.035
+        },
+        {
+            "name": "AND2_X1",
+            "family": "AND2",
+            "kind": "combinational",
+            "strength": 1,
+            "sites": 4,
+            "inputs": [
+                "A",
+                "B"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A & B"
+            },
+            "delay_ns": 0.03
+        },
+        {
+            "name": "AND2_X2",
+            "family": "AND2",
+            "kind": "combinational",
+            "strength": 2,
+            "sites": 6,
+            "inputs": [
+                "A",
+                "B"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A & B"
+            },
+            "delay_ns": 0.03
+        },
+        {
+            "name": "AND2_X4",
+            "family": "AND2",
+            "kind": "combinational",
+            "strength": 4,
+            "sites": 10,
+            "inputs": [
+                "A",
+                "B"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A & B"
+            },
+            "delay_ns": 0.03
+        },
+        {
+            "name": "AND2_X8",
+            "family": "AND2",
+            "kind": "combinational",
+            "strength": 8,
+            "sites": 18,
+            "inputs": [
+                "A",
+                "B"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A & B"
+            },
+            "delay_ns": 0.03
+        },
+        {
+            "name": "AND3_X1",
+            "family": "AND3",
+            "kind": "combinational",
+            "strength": 1,
+            "sites": 5,
+            "inputs": [
+                "A",
+                "B",
+                "C"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A & B & C"
+            },
+            "delay_ns": 0.034999999999999996
+        },
+        {
+            "name": "AND3_X2",
+            "family": "AND3",
+            "kind": "combinational",
+            "strength": 2,
+            "sites": 8,
+            "inputs": [
+                "A",
+                "B",
+                "C"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A & B & C"
+            },
+            "delay_ns": 0.034999999999999996
+        },
+        {
+            "name": "AND3_X4",
+            "family": "AND3",
+            "kind": "combinational",
+            "strength": 4,
+            "sites": 14,
+            "inputs": [
+                "A",
+                "B",
+                "C"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A & B & C"
+            },
+            "delay_ns": 0.034999999999999996
+        },
+        {
+            "name": "AND3_X8",
+            "family": "AND3",
+            "kind": "combinational",
+            "strength": 8,
+            "sites": 26,
+            "inputs": [
+                "A",
+                "B",
+                "C"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A & B & C"
+            },
+            "delay_ns": 0.034999999999999996
+        },
+        {
+            "name": "AND4_X1",
+            "family": "AND4",
+            "kind": "combinational",
+            "strength": 1,
+            "sites": 6,
+            "inputs": [
+                "A",
+                "B",
+                "C",
+                "D"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A & B & C & D"
+            },
+            "delay_ns": 0.04
+        },
+        {
+            "name": "AND4_X2",
+            "family": "AND4",
+            "kind": "combinational",
+            "strength": 2,
+            "sites": 10,
+            "inputs": [
+                "A",
+                "B",
+                "C",
+                "D"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A & B & C & D"
+            },
+            "delay_ns": 0.04
+        },
+        {
+            "name": "AND4_X4",
+            "family": "AND4",
+            "kind": "combinational",
+            "strength": 4,
+            "sites": 18,
+            "inputs": [
+                "A",
+                "B",
+                "C",
+                "D"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A & B & C & D"
+            },
+            "delay_ns": 0.04
+        },
+        {
+            "name": "AND4_X8",
+            "family": "AND4",
+            "kind": "combinational",
+            "strength": 8,
+            "sites": 34,
+            "inputs": [
+                "A",
+                "B",
+                "C",
+                "D"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A & B & C & D"
+            },
+            "delay_ns": 0.04
+        },
+        {
+            "name": "OR2_X1",
+            "family": "OR2",
+            "kind": "combinational",
+            "strength": 1,
+            "sites": 4,
+            "inputs": [
+                "A",
+                "B"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A | B"
+            },
+            "delay_ns": 0.035
+        },
+        {
+            "name": "OR2_X2",
+            "family": "OR2",
+            "kind": "combinational",
+            "strength": 2,
+            "sites": 6,
+            "inputs": [
+                "A",
+                "B"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A | B"
+            },
+            "delay_ns": 0.035
+        },
+        {
+            "name": "OR2_X4",
+            "family": "OR2",
+            "kind": "combinational",
+            "strength": 4,
+            "sites": 10,
+            "inputs": [
+                "A",
+                "B"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A | B"
+            },
+            "delay_ns": 0.035
+        },
+        {
+            "name": "OR2_X8",
+            "family": "OR2",
+            "kind": "combinational",
+            "strength": 8,
+            "sites": 18,
+            "inputs": [
+                "A",
+                "B"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A | B"
+            },
+            "delay_ns": 0.035
+        },
+        {
+            "name": "OR3_X1",
+            "family": "OR3",
+            "kind": "combinational",
+            "strength": 1,
+            "sites": 5,
+            "inputs": [
+                "A",
+                "B",
+                "C"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A | B | C"
+            },
+            "delay_ns": 0.04
+        },
+        {
+            "name": "OR3_X2",
+            "family": "OR3",
+            "kind": "combinational",
+            "strength": 2,
+            "sites": 8,
+            "inputs": [
+                "A",
+                "B",
+                "C"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A | B | C"
+            },
+            "delay_ns": 0.04
+        },
+        {
+            "name": "OR3_X4",
+            "family": "OR3",
+            "kind": "combinational",
+            "strength": 4,
+            "sites": 14,
+            "inputs": [
+                "A",
+                "B",
+                "C"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A | B | C"
+            },
+            "delay_ns": 0.04
+        },
+        {
+            "name": "OR3_X8",
+            "family": "OR3",
+            "kind": "combinational",
+            "strength": 8,
+            "sites": 26,
+            "inputs": [
+                "A",
+                "B",
+                "C"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A | B | C"
+            },
+            "delay_ns": 0.04
+        },
+        {
+            "name": "OR4_X1",
+            "family": "OR4",
+            "kind": "combinational",
+            "strength": 1,
+            "sites": 6,
+            "inputs": [
+                "A",
+                "B",
+                "C",
+                "D"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A | B | C | D"
+            },
+            "delay_ns": 0.045000000000000005
+        },
+        {
+            "name": "OR4_X2",
+            "family": "OR4",
+            "kind": "combinational",
+            "strength": 2,
+            "sites": 10,
+            "inputs": [
+                "A",
+                "B",
+                "C",
+                "D"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A | B | C | D"
+            },
+            "delay_ns": 0.045000000000000005
+        },
+        {
+            "name": "OR4_X4",
+            "family": "OR4",
+            "kind": "combinational",
+            "strength": 4,
+            "sites": 18,
+            "inputs": [
+                "A",
+                "B",
+                "C",
+                "D"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A | B | C | D"
+            },
+            "delay_ns": 0.045000000000000005
+        },
+        {
+            "name": "OR4_X8",
+            "family": "OR4",
+            "kind": "combinational",
+            "strength": 8,
+            "sites": 34,
+            "inputs": [
+                "A",
+                "B",
+                "C",
+                "D"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A | B | C | D"
+            },
+            "delay_ns": 0.045000000000000005
+        },
+        {
+            "name": "XOR2_X1",
+            "family": "XOR2",
+            "kind": "combinational",
+            "strength": 1,
+            "sites": 4,
+            "inputs": [
+                "A",
+                "B"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A ^ B"
+            },
+            "delay_ns": 0.04
+        },
+        {
+            "name": "XOR2_X2",
+            "family": "XOR2",
+            "kind": "combinational",
+            "strength": 2,
+            "sites": 6,
+            "inputs": [
+                "A",
+                "B"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A ^ B"
+            },
+            "delay_ns": 0.04
+        },
+        {
+            "name": "XOR2_X4",
+            "family": "XOR2",
+            "kind": "combinational",
+            "strength": 4,
+            "sites": 10,
+            "inputs": [
+                "A",
+                "B"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A ^ B"
+            },
+            "delay_ns": 0.04
+        },
+        {
+            "name": "XOR2_X8",
+            "family": "XOR2",
+            "kind": "combinational",
+            "strength": 8,
+            "sites": 18,
+            "inputs": [
+                "A",
+                "B"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A ^ B"
+            },
+            "delay_ns": 0.04
+        },
+        {
+            "name": "XOR3_X1",
+            "family": "XOR3",
+            "kind": "combinational",
+            "strength": 1,
+            "sites": 5,
+            "inputs": [
+                "A",
+                "B",
+                "C"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A ^ B ^ C"
+            },
+            "delay_ns": 0.045
+        },
+        {
+            "name": "XOR3_X2",
+            "family": "XOR3",
+            "kind": "combinational",
+            "strength": 2,
+            "sites": 8,
+            "inputs": [
+                "A",
+                "B",
+                "C"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A ^ B ^ C"
+            },
+            "delay_ns": 0.045
+        },
+        {
+            "name": "XOR3_X4",
+            "family": "XOR3",
+            "kind": "combinational",
+            "strength": 4,
+            "sites": 14,
+            "inputs": [
+                "A",
+                "B",
+                "C"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A ^ B ^ C"
+            },
+            "delay_ns": 0.045
+        },
+        {
+            "name": "XOR3_X8",
+            "family": "XOR3",
+            "kind": "combinational",
+            "strength": 8,
+            "sites": 26,
+            "inputs": [
+                "A",
+                "B",
+                "C"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A ^ B ^ C"
+            },
+            "delay_ns": 0.045
+        },
+        {
+            "name": "XOR4_X1",
+            "family": "XOR4",
+            "kind": "combinational",
+            "strength": 1,
+            "sites": 6,
+            "inputs": [
+                "A",
+                "B",
+                "C",
+                "D"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A ^ B ^ C ^ D"
+            },
+            "delay_ns": 0.05
+        },
+        {
+            "name": "XOR4_X2",
+            "family": "XOR4",
+            "kind": "combinational",
+            "strength": 2,
+            "sites": 10,
+            "inputs": [
+                "A",
+                "B",
+                "C",
+                "D"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A ^ B ^ C ^ D"
+            },
+            "delay_ns": 0.05
+        },
+        {
+            "name": "XOR4_X4",
+            "family": "XOR4",
+            "kind": "combinational",
+            "strength": 4,
+            "sites": 18,
+            "inputs": [
+                "A",
+                "B",
+                "C",
+                "D"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A ^ B ^ C ^ D"
+            },
+            "delay_ns": 0.05
+        },
+        {
+            "name": "XOR4_X8",
+            "family": "XOR4",
+            "kind": "combinational",
+            "strength": 8,
+            "sites": 34,
+            "inputs": [
+                "A",
+                "B",
+                "C",
+                "D"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "A ^ B ^ C ^ D"
+            },
+            "delay_ns": 0.05
+        },
+        {
+            "name": "XNOR2_X1",
+            "family": "XNOR2",
+            "kind": "combinational",
+            "strength": 1,
+            "sites": 4,
+            "inputs": [
+                "A",
+                "B"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!(A ^ B)"
+            },
+            "delay_ns": 0.04
+        },
+        {
+            "name": "XNOR2_X2",
+            "family": "XNOR2",
+            "kind": "combinational",
+            "strength": 2,
+            "sites": 6,
+            "inputs": [
+                "A",
+                "B"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!(A ^ B)"
+            },
+            "delay_ns": 0.04
+        },
+        {
+            "name": "XNOR2_X4",
+            "family": "XNOR2",
+            "kind": "combinational",
+            "strength": 4,
+            "sites": 10,
+            "inputs": [
+                "A",
+                "B"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!(A ^ B)"
+            },
+            "delay_ns": 0.04
+        },
+        {
+            "name": "XNOR2_X8",
+            "family": "XNOR2",
+            "kind": "combinational",
+            "strength": 8,
+            "sites": 18,
+            "inputs": [
+                "A",
+                "B"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!(A ^ B)"
+            },
+            "delay_ns": 0.04
+        },
+        {
+            "name": "XNOR3_X1",
+            "family": "XNOR3",
+            "kind": "combinational",
+            "strength": 1,
+            "sites": 5,
+            "inputs": [
+                "A",
+                "B",
+                "C"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!(A ^ B ^ C)"
+            },
+            "delay_ns": 0.045
+        },
+        {
+            "name": "XNOR3_X2",
+            "family": "XNOR3",
+            "kind": "combinational",
+            "strength": 2,
+            "sites": 8,
+            "inputs": [
+                "A",
+                "B",
+                "C"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!(A ^ B ^ C)"
+            },
+            "delay_ns": 0.045
+        },
+        {
+            "name": "XNOR3_X4",
+            "family": "XNOR3",
+            "kind": "combinational",
+            "strength": 4,
+            "sites": 14,
+            "inputs": [
+                "A",
+                "B",
+                "C"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!(A ^ B ^ C)"
+            },
+            "delay_ns": 0.045
+        },
+        {
+            "name": "XNOR3_X8",
+            "family": "XNOR3",
+            "kind": "combinational",
+            "strength": 8,
+            "sites": 26,
+            "inputs": [
+                "A",
+                "B",
+                "C"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!(A ^ B ^ C)"
+            },
+            "delay_ns": 0.045
+        },
+        {
+            "name": "XNOR4_X1",
+            "family": "XNOR4",
+            "kind": "combinational",
+            "strength": 1,
+            "sites": 6,
+            "inputs": [
+                "A",
+                "B",
+                "C",
+                "D"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!(A ^ B ^ C ^ D)"
+            },
+            "delay_ns": 0.05
+        },
+        {
+            "name": "XNOR4_X2",
+            "family": "XNOR4",
+            "kind": "combinational",
+            "strength": 2,
+            "sites": 10,
+            "inputs": [
+                "A",
+                "B",
+                "C",
+                "D"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!(A ^ B ^ C ^ D)"
+            },
+            "delay_ns": 0.05
+        },
+        {
+            "name": "XNOR4_X4",
+            "family": "XNOR4",
+            "kind": "combinational",
+            "strength": 4,
+            "sites": 18,
+            "inputs": [
+                "A",
+                "B",
+                "C",
+                "D"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!(A ^ B ^ C ^ D)"
+            },
+            "delay_ns": 0.05
+        },
+        {
+            "name": "XNOR4_X8",
+            "family": "XNOR4",
+            "kind": "combinational",
+            "strength": 8,
+            "sites": 34,
+            "inputs": [
+                "A",
+                "B",
+                "C",
+                "D"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!(A ^ B ^ C ^ D)"
+            },
+            "delay_ns": 0.05
+        },
+        {
+            "name": "MUX2_X1",
+            "family": "MUX2",
+            "kind": "combinational",
+            "strength": 1,
+            "sites": 6,
+            "inputs": [
+                "A0",
+                "A1",
+                "S0"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "((!S0 & (A0)) | (S0 & (A1)))"
+            },
+            "delay_ns": 0.035
+        },
+        {
+            "name": "MUX2_X2",
+            "family": "MUX2",
+            "kind": "combinational",
+            "strength": 2,
+            "sites": 10,
+            "inputs": [
+                "A0",
+                "A1",
+                "S0"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "((!S0 & (A0)) | (S0 & (A1)))"
+            },
+            "delay_ns": 0.035
+        },
+        {
+            "name": "MUX2_X4",
+            "family": "MUX2",
+            "kind": "combinational",
+            "strength": 4,
+            "sites": 18,
+            "inputs": [
+                "A0",
+                "A1",
+                "S0"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "((!S0 & (A0)) | (S0 & (A1)))"
+            },
+            "delay_ns": 0.035
+        },
+        {
+            "name": "MUX2_X8",
+            "family": "MUX2",
+            "kind": "combinational",
+            "strength": 8,
+            "sites": 34,
+            "inputs": [
+                "A0",
+                "A1",
+                "S0"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "((!S0 & (A0)) | (S0 & (A1)))"
+            },
+            "delay_ns": 0.035
+        },
+        {
+            "name": "MUX4_X1",
+            "family": "MUX4",
+            "kind": "combinational",
+            "strength": 1,
+            "sites": 10,
+            "inputs": [
+                "A0",
+                "A1",
+                "A2",
+                "A3",
+                "S0",
+                "S1"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "((!S1 & (((!S0 & (A0)) | (S0 & (A1))))) | (S1 & (((!S0 & (A2)) | (S0 & (A3))))))"
+            },
+            "delay_ns": 0.05
+        },
+        {
+            "name": "MUX4_X2",
+            "family": "MUX4",
+            "kind": "combinational",
+            "strength": 2,
+            "sites": 18,
+            "inputs": [
+                "A0",
+                "A1",
+                "A2",
+                "A3",
+                "S0",
+                "S1"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "((!S1 & (((!S0 & (A0)) | (S0 & (A1))))) | (S1 & (((!S0 & (A2)) | (S0 & (A3))))))"
+            },
+            "delay_ns": 0.05
+        },
+        {
+            "name": "MUX4_X4",
+            "family": "MUX4",
+            "kind": "combinational",
+            "strength": 4,
+            "sites": 34,
+            "inputs": [
+                "A0",
+                "A1",
+                "A2",
+                "A3",
+                "S0",
+                "S1"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "((!S1 & (((!S0 & (A0)) | (S0 & (A1))))) | (S1 & (((!S0 & (A2)) | (S0 & (A3))))))"
+            },
+            "delay_ns": 0.05
+        },
+        {
+            "name": "MUX4_X8",
+            "family": "MUX4",
+            "kind": "combinational",
+            "strength": 8,
+            "sites": 66,
+            "inputs": [
+                "A0",
+                "A1",
+                "A2",
+                "A3",
+                "S0",
+                "S1"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "((!S1 & (((!S0 & (A0)) | (S0 & (A1))))) | (S1 & (((!S0 & (A2)) | (S0 & (A3))))))"
+            },
+            "delay_ns": 0.05
+        },
+        {
+            "name": "MUX8_X1",
+            "family": "MUX8",
+            "kind": "combinational",
+            "strength": 1,
+            "sites": 18,
+            "inputs": [
+                "A0",
+                "A1",
+                "A2",
+                "A3",
+                "A4",
+                "A5",
+                "A6",
+                "A7",
+                "S0",
+                "S1",
+                "S2"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "((!S2 & (((!S1 & (((!S0 & (A0)) | (S0 & (A1))))) | (S1 & (((!S0 & (A2)) | (S0 & (A3)))))))) | (S2 & (((!S1 & (((!S0 & (A4)) | (S0 & (A5))))) | (S1 & (((!S0 & (A6)) | (S0 & (A7)))))))))"
+            },
+            "delay_ns": 0.065
+        },
+        {
+            "name": "MUX8_X2",
+            "family": "MUX8",
+            "kind": "combinational",
+            "strength": 2,
+            "sites": 34,
+            "inputs": [
+                "A0",
+                "A1",
+                "A2",
+                "A3",
+                "A4",
+                "A5",
+                "A6",
+                "A7",
+                "S0",
+                "S1",
+                "S2"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "((!S2 & (((!S1 & (((!S0 & (A0)) | (S0 & (A1))))) | (S1 & (((!S0 & (A2)) | (S0 & (A3)))))))) | (S2 & (((!S1 & (((!S0 & (A4)) | (S0 & (A5))))) | (S1 & (((!S0 & (A6)) | (S0 & (A7)))))))))"
+            },
+            "delay_ns": 0.065
+        },
+        {
+            "name": "MUX8_X4",
+            "family": "MUX8",
+            "kind": "combinational",
+            "strength": 4,
+            "sites": 66,
+            "inputs": [
+                "A0",
+                "A1",
+                "A2",
+                "A3",
+                "A4",
+                "A5",
+                "A6",
+                "A7",
+                "S0",
+                "S1",
+                "S2"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "((!S2 & (((!S1 & (((!S0 & (A0)) | (S0 & (A1))))) | (S1 & (((!S0 & (A2)) | (S0 & (A3)))))))) | (S2 & (((!S1 & (((!S0 & (A4)) | (S0 & (A5))))) | (S1 & (((!S0 & (A6)) | (S0 & (A7)))))))))"
+            },
+            "delay_ns": 0.065
+        },
+        {
+            "name": "MUX8_X8",
+            "family": "MUX8",
+            "kind": "combinational",
+            "strength": 8,
+            "sites": 130,
+            "inputs": [
+                "A0",
+                "A1",
+                "A2",
+                "A3",
+                "A4",
+                "A5",
+                "A6",
+                "A7",
+                "S0",
+                "S1",
+                "S2"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "((!S2 & (((!S1 & (((!S0 & (A0)) | (S0 & (A1))))) | (S1 & (((!S0 & (A2)) | (S0 & (A3)))))))) | (S2 & (((!S1 & (((!S0 & (A4)) | (S0 & (A5))))) | (S1 & (((!S0 & (A6)) | (S0 & (A7)))))))))"
+            },
+            "delay_ns": 0.065
+        },
+        {
+            "name": "DFF_X1",
+            "family": "DFF",
+            "kind": "sequential",
+            "strength": 1,
+            "sites": 8,
+            "inputs": [
+                "D",
+                "CLK"
+            ],
+            "outputs": [
+                "Q"
+            ],
+            "functions": {},
+            "bits": 1,
+            "scan": false,
+            "clock": "CLK",
+            "data_pins": [
+                "D"
+            ],
+            "delay_ns": 0.055,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "DFF_X2",
+            "family": "DFF",
+            "kind": "sequential",
+            "strength": 2,
+            "sites": 10,
+            "inputs": [
+                "D",
+                "CLK"
+            ],
+            "outputs": [
+                "Q"
+            ],
+            "functions": {},
+            "bits": 1,
+            "scan": false,
+            "clock": "CLK",
+            "data_pins": [
+                "D"
+            ],
+            "delay_ns": 0.055,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "DFF_X4",
+            "family": "DFF",
+            "kind": "sequential",
+            "strength": 4,
+            "sites": 14,
+            "inputs": [
+                "D",
+                "CLK"
+            ],
+            "outputs": [
+                "Q"
+            ],
+            "functions": {},
+            "bits": 1,
+            "scan": false,
+            "clock": "CLK",
+            "data_pins": [
+                "D"
+            ],
+            "delay_ns": 0.055,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "DFF_X8",
+            "family": "DFF",
+            "kind": "sequential",
+            "strength": 8,
+            "sites": 22,
+            "inputs": [
+                "D",
+                "CLK"
+            ],
+            "outputs": [
+                "Q"
+            ],
+            "functions": {},
+            "bits": 1,
+            "scan": false,
+            "clock": "CLK",
+            "data_pins": [
+                "D"
+            ],
+            "delay_ns": 0.055,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "DFF2_X1",
+            "family": "DFF",
+            "kind": "sequential",
+            "strength": 1,
+            "sites": 12,
+            "inputs": [
+                "D0",
+                "D1",
+                "CLK"
+            ],
+            "outputs": [
+                "Q0",
+                "Q1"
+            ],
+            "functions": {},
+            "bits": 2,
+            "scan": false,
+            "clock": "CLK",
+            "data_pins": [
+                "D0",
+                "D1"
+            ],
+            "delay_ns": 0.055,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "DFF2_X2",
+            "family": "DFF",
+            "kind": "sequential",
+            "strength": 2,
+            "sites": 16,
+            "inputs": [
+                "D0",
+                "D1",
+                "CLK"
+            ],
+            "outputs": [
+                "Q0",
+                "Q1"
+            ],
+            "functions": {},
+            "bits": 2,
+            "scan": false,
+            "clock": "CLK",
+            "data_pins": [
+                "D0",
+                "D1"
+            ],
+            "delay_ns": 0.055,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "DFF2_X4",
+            "family": "DFF",
+            "kind": "sequential",
+            "strength": 4,
+            "sites": 24,
+            "inputs": [
+                "D0",
+                "D1",
+                "CLK"
+            ],
+            "outputs": [
+                "Q0",
+                "Q1"
+            ],
+            "functions": {},
+            "bits": 2,
+            "scan": false,
+            "clock": "CLK",
+            "data_pins": [
+                "D0",
+                "D1"
+            ],
+            "delay_ns": 0.055,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "DFF2_X8",
+            "family": "DFF",
+            "kind": "sequential",
+            "strength": 8,
+            "sites": 40,
+            "inputs": [
+                "D0",
+                "D1",
+                "CLK"
+            ],
+            "outputs": [
+                "Q0",
+                "Q1"
+            ],
+            "functions": {},
+            "bits": 2,
+            "scan": false,
+            "clock": "CLK",
+            "data_pins": [
+                "D0",
+                "D1"
+            ],
+            "delay_ns": 0.055,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "DFF4_X1",
+            "family": "DFF",
+            "kind": "sequential",
+            "strength": 1,
+            "sites": 20,
+            "inputs": [
+                "D0",
+                "D1",
+                "D2",
+                "D3",
+                "CLK"
+            ],
+            "outputs": [
+                "Q0",
+                "Q1",
+                "Q2",
+                "Q3"
+            ],
+            "functions": {},
+            "bits": 4,
+            "scan": false,
+            "clock": "CLK",
+            "data_pins": [
+                "D0",
+                "D1",
+                "D2",
+                "D3"
+            ],
+            "delay_ns": 0.055,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "DFF4_X2",
+            "family": "DFF",
+            "kind": "sequential",
+            "strength": 2,
+            "sites": 28,
+            "inputs": [
+                "D0",
+                "D1",
+                "D2",
+                "D3",
+                "CLK"
+            ],
+            "outputs": [
+                "Q0",
+                "Q1",
+                "Q2",
+                "Q3"
+            ],
+            "functions": {},
+            "bits": 4,
+            "scan": false,
+            "clock": "CLK",
+            "data_pins": [
+                "D0",
+                "D1",
+                "D2",
+                "D3"
+            ],
+            "delay_ns": 0.055,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "DFF4_X4",
+            "family": "DFF",
+            "kind": "sequential",
+            "strength": 4,
+            "sites": 44,
+            "inputs": [
+                "D0",
+                "D1",
+                "D2",
+                "D3",
+                "CLK"
+            ],
+            "outputs": [
+                "Q0",
+                "Q1",
+                "Q2",
+                "Q3"
+            ],
+            "functions": {},
+            "bits": 4,
+            "scan": false,
+            "clock": "CLK",
+            "data_pins": [
+                "D0",
+                "D1",
+                "D2",
+                "D3"
+            ],
+            "delay_ns": 0.055,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "DFF4_X8",
+            "family": "DFF",
+            "kind": "sequential",
+            "strength": 8,
+            "sites": 76,
+            "inputs": [
+                "D0",
+                "D1",
+                "D2",
+                "D3",
+                "CLK"
+            ],
+            "outputs": [
+                "Q0",
+                "Q1",
+                "Q2",
+                "Q3"
+            ],
+            "functions": {},
+            "bits": 4,
+            "scan": false,
+            "clock": "CLK",
+            "data_pins": [
+                "D0",
+                "D1",
+                "D2",
+                "D3"
+            ],
+            "delay_ns": 0.055,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "DFF8_X1",
+            "family": "DFF",
+            "kind": "sequential",
+            "strength": 1,
+            "sites": 36,
+            "inputs": [
+                "D0",
+                "D1",
+                "D2",
+                "D3",
+                "D4",
+                "D5",
+                "D6",
+                "D7",
+                "CLK"
+            ],
+            "outputs": [
+                "Q0",
+                "Q1",
+                "Q2",
+                "Q3",
+                "Q4",
+                "Q5",
+                "Q6",
+                "Q7"
+            ],
+            "functions": {},
+            "bits": 8,
+            "scan": false,
+            "clock": "CLK",
+            "data_pins": [
+                "D0",
+                "D1",
+                "D2",
+                "D3",
+                "D4",
+                "D5",
+                "D6",
+                "D7"
+            ],
+            "delay_ns": 0.055,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "DFF8_X2",
+            "family": "DFF",
+            "kind": "sequential",
+            "strength": 2,
+            "sites": 52,
+            "inputs": [
+                "D0",
+                "D1",
+                "D2",
+                "D3",
+                "D4",
+                "D5",
+                "D6",
+                "D7",
+                "CLK"
+            ],
+            "outputs": [
+                "Q0",
+                "Q1",
+                "Q2",
+                "Q3",
+                "Q4",
+                "Q5",
+                "Q6",
+                "Q7"
+            ],
+            "functions": {},
+            "bits": 8,
+            "scan": false,
+            "clock": "CLK",
+            "data_pins": [
+                "D0",
+                "D1",
+                "D2",
+                "D3",
+                "D4",
+                "D5",
+                "D6",
+                "D7"
+            ],
+            "delay_ns": 0.055,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "DFF8_X4",
+            "family": "DFF",
+            "kind": "sequential",
+            "strength": 4,
+            "sites": 84,
+            "inputs": [
+                "D0",
+                "D1",
+                "D2",
+                "D3",
+                "D4",
+                "D5",
+                "D6",
+                "D7",
+                "CLK"
+            ],
+            "outputs": [
+                "Q0",
+                "Q1",
+                "Q2",
+                "Q3",
+                "Q4",
+                "Q5",
+                "Q6",
+                "Q7"
+            ],
+            "functions": {},
+            "bits": 8,
+            "scan": false,
+            "clock": "CLK",
+            "data_pins": [
+                "D0",
+                "D1",
+                "D2",
+                "D3",
+                "D4",
+                "D5",
+                "D6",
+                "D7"
+            ],
+            "delay_ns": 0.055,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "DFF8_X8",
+            "family": "DFF",
+            "kind": "sequential",
+            "strength": 8,
+            "sites": 148,
+            "inputs": [
+                "D0",
+                "D1",
+                "D2",
+                "D3",
+                "D4",
+                "D5",
+                "D6",
+                "D7",
+                "CLK"
+            ],
+            "outputs": [
+                "Q0",
+                "Q1",
+                "Q2",
+                "Q3",
+                "Q4",
+                "Q5",
+                "Q6",
+                "Q7"
+            ],
+            "functions": {},
+            "bits": 8,
+            "scan": false,
+            "clock": "CLK",
+            "data_pins": [
+                "D0",
+                "D1",
+                "D2",
+                "D3",
+                "D4",
+                "D5",
+                "D6",
+                "D7"
+            ],
+            "delay_ns": 0.055,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "SDFF_X1",
+            "family": "SDFF",
+            "kind": "sequential",
+            "strength": 1,
+            "sites": 10,
+            "inputs": [
+                "D",
+                "CLK",
+                "SI",
+                "SE"
+            ],
+            "outputs": [
+                "Q"
+            ],
+            "functions": {},
+            "bits": 1,
+            "scan": true,
+            "clock": "CLK",
+            "data_pins": [
+                "D"
+            ],
+            "delay_ns": 0.055,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "SDFF_X2",
+            "family": "SDFF",
+            "kind": "sequential",
+            "strength": 2,
+            "sites": 12,
+            "inputs": [
+                "D",
+                "CLK",
+                "SI",
+                "SE"
+            ],
+            "outputs": [
+                "Q"
+            ],
+            "functions": {},
+            "bits": 1,
+            "scan": true,
+            "clock": "CLK",
+            "data_pins": [
+                "D"
+            ],
+            "delay_ns": 0.055,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "SDFF_X4",
+            "family": "SDFF",
+            "kind": "sequential",
+            "strength": 4,
+            "sites": 16,
+            "inputs": [
+                "D",
+                "CLK",
+                "SI",
+                "SE"
+            ],
+            "outputs": [
+                "Q"
+            ],
+            "functions": {},
+            "bits": 1,
+            "scan": true,
+            "clock": "CLK",
+            "data_pins": [
+                "D"
+            ],
+            "delay_ns": 0.055,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "SDFF_X8",
+            "family": "SDFF",
+            "kind": "sequential",
+            "strength": 8,
+            "sites": 24,
+            "inputs": [
+                "D",
+                "CLK",
+                "SI",
+                "SE"
+            ],
+            "outputs": [
+                "Q"
+            ],
+            "functions": {},
+            "bits": 1,
+            "scan": true,
+            "clock": "CLK",
+            "data_pins": [
+                "D"
+            ],
+            "delay_ns": 0.055,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "SDFF2_X1",
+            "family": "SDFF",
+            "kind": "sequential",
+            "strength": 1,
+            "sites": 16,
+            "inputs": [
+                "D0",
+                "D1",
+                "CLK",
+                "SI",
+                "SE"
+            ],
+            "outputs": [
+                "Q0",
+                "Q1"
+            ],
+            "functions": {},
+            "bits": 2,
+            "scan": true,
+            "clock": "CLK",
+            "data_pins": [
+                "D0",
+                "D1"
+            ],
+            "delay_ns": 0.055,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "SDFF2_X2",
+            "family": "SDFF",
+            "kind": "sequential",
+            "strength": 2,
+            "sites": 20,
+            "inputs": [
+                "D0",
+                "D1",
+                "CLK",
+                "SI",
+                "SE"
+            ],
+            "outputs": [
+                "Q0",
+                "Q1"
+            ],
+            "functions": {},
+            "bits": 2,
+            "scan": true,
+            "clock": "CLK",
+            "data_pins": [
+                "D0",
+                "D1"
+            ],
+            "delay_ns": 0.055,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "SDFF2_X4",
+            "family": "SDFF",
+            "kind": "sequential",
+            "strength": 4,
+            "sites": 28,
+            "inputs": [
+                "D0",
+                "D1",
+                "CLK",
+                "SI",
+                "SE"
+            ],
+            "outputs": [
+                "Q0",
+                "Q1"
+            ],
+            "functions": {},
+            "bits": 2,
+            "scan": true,
+            "clock": "CLK",
+            "data_pins": [
+                "D0",
+                "D1"
+            ],
+            "delay_ns": 0.055,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "SDFF2_X8",
+            "family": "SDFF",
+            "kind": "sequential",
+            "strength": 8,
+            "sites": 44,
+            "inputs": [
+                "D0",
+                "D1",
+                "CLK",
+                "SI",
+                "SE"
+            ],
+            "outputs": [
+                "Q0",
+                "Q1"
+            ],
+            "functions": {},
+            "bits": 2,
+            "scan": true,
+            "clock": "CLK",
+            "data_pins": [
+                "D0",
+                "D1"
+            ],
+            "delay_ns": 0.055,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "SDFF4_X1",
+            "family": "SDFF",
+            "kind": "sequential",
+            "strength": 1,
+            "sites": 28,
+            "inputs": [
+                "D0",
+                "D1",
+                "D2",
+                "D3",
+                "CLK",
+                "SI",
+                "SE"
+            ],
+            "outputs": [
+                "Q0",
+                "Q1",
+                "Q2",
+                "Q3"
+            ],
+            "functions": {},
+            "bits": 4,
+            "scan": true,
+            "clock": "CLK",
+            "data_pins": [
+                "D0",
+                "D1",
+                "D2",
+                "D3"
+            ],
+            "delay_ns": 0.055,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "SDFF4_X2",
+            "family": "SDFF",
+            "kind": "sequential",
+            "strength": 2,
+            "sites": 36,
+            "inputs": [
+                "D0",
+                "D1",
+                "D2",
+                "D3",
+                "CLK",
+                "SI",
+                "SE"
+            ],
+            "outputs": [
+                "Q0",
+                "Q1",
+                "Q2",
+                "Q3"
+            ],
+            "functions": {},
+            "bits": 4,
+            "scan": true,
+            "clock": "CLK",
+            "data_pins": [
+                "D0",
+                "D1",
+                "D2",
+                "D3"
+            ],
+            "delay_ns": 0.055,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "SDFF4_X4",
+            "family": "SDFF",
+            "kind": "sequential",
+            "strength": 4,
+            "sites": 52,
+            "inputs": [
+                "D0",
+                "D1",
+                "D2",
+                "D3",
+                "CLK",
+                "SI",
+                "SE"
+            ],
+            "outputs": [
+                "Q0",
+                "Q1",
+                "Q2",
+                "Q3"
+            ],
+            "functions": {},
+            "bits": 4,
+            "scan": true,
+            "clock": "CLK",
+            "data_pins": [
+                "D0",
+                "D1",
+                "D2",
+                "D3"
+            ],
+            "delay_ns": 0.055,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "SDFF4_X8",
+            "family": "SDFF",
+            "kind": "sequential",
+            "strength": 8,
+            "sites": 84,
+            "inputs": [
+                "D0",
+                "D1",
+                "D2",
+                "D3",
+                "CLK",
+                "SI",
+                "SE"
+            ],
+            "outputs": [
+                "Q0",
+                "Q1",
+                "Q2",
+                "Q3"
+            ],
+            "functions": {},
+            "bits": 4,
+            "scan": true,
+            "clock": "CLK",
+            "data_pins": [
+                "D0",
+                "D1",
+                "D2",
+                "D3"
+            ],
+            "delay_ns": 0.055,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "SDFF8_X1",
+            "family": "SDFF",
+            "kind": "sequential",
+            "strength": 1,
+            "sites": 52,
+            "inputs": [
+                "D0",
+                "D1",
+                "D2",
+                "D3",
+                "D4",
+                "D5",
+                "D6",
+                "D7",
+                "CLK",
+                "SI",
+                "SE"
+            ],
+            "outputs": [
+                "Q0",
+                "Q1",
+                "Q2",
+                "Q3",
+                "Q4",
+                "Q5",
+                "Q6",
+                "Q7"
+            ],
+            "functions": {},
+            "bits": 8,
+            "scan": true,
+            "clock": "CLK",
+            "data_pins": [
+                "D0",
+                "D1",
+                "D2",
+                "D3",
+                "D4",
+                "D5",
+                "D6",
+                "D7"
+            ],
+            "delay_ns": 0.055,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "SDFF8_X2",
+            "family": "SDFF",
+            "kind": "sequential",
+            "strength": 2,
+            "sites": 68,
+            "inputs": [
+                "D0",
+                "D1",
+                "D2",
+                "D3",
+                "D4",
+                "D5",
+                "D6",
+                "D7",
+                "CLK",
+                "SI",
+                "SE"
+            ],
+            "outputs": [
+                "Q0",
+                "Q1",
+                "Q2",
+                "Q3",
+                "Q4",
+                "Q5",
+                "Q6",
+                "Q7"
+            ],
+            "functions": {},
+            "bits": 8,
+            "scan": true,
+            "clock": "CLK",
+            "data_pins": [
+                "D0",
+                "D1",
+                "D2",
+                "D3",
+                "D4",
+                "D5",
+                "D6",
+                "D7"
+            ],
+            "delay_ns": 0.055,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "SDFF8_X4",
+            "family": "SDFF",
+            "kind": "sequential",
+            "strength": 4,
+            "sites": 100,
+            "inputs": [
+                "D0",
+                "D1",
+                "D2",
+                "D3",
+                "D4",
+                "D5",
+                "D6",
+                "D7",
+                "CLK",
+                "SI",
+                "SE"
+            ],
+            "outputs": [
+                "Q0",
+                "Q1",
+                "Q2",
+                "Q3",
+                "Q4",
+                "Q5",
+                "Q6",
+                "Q7"
+            ],
+            "functions": {},
+            "bits": 8,
+            "scan": true,
+            "clock": "CLK",
+            "data_pins": [
+                "D0",
+                "D1",
+                "D2",
+                "D3",
+                "D4",
+                "D5",
+                "D6",
+                "D7"
+            ],
+            "delay_ns": 0.055,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "SDFF8_X8",
+            "family": "SDFF",
+            "kind": "sequential",
+            "strength": 8,
+            "sites": 164,
+            "inputs": [
+                "D0",
+                "D1",
+                "D2",
+                "D3",
+                "D4",
+                "D5",
+                "D6",
+                "D7",
+                "CLK",
+                "SI",
+                "SE"
+            ],
+            "outputs": [
+                "Q0",
+                "Q1",
+                "Q2",
+                "Q3",
+                "Q4",
+                "Q5",
+                "Q6",
+                "Q7"
+            ],
+            "functions": {},
+            "bits": 8,
+            "scan": true,
+            "clock": "CLK",
+            "data_pins": [
+                "D0",
+                "D1",
+                "D2",
+                "D3",
+                "D4",
+                "D5",
+                "D6",
+                "D7"
+            ],
+            "delay_ns": 0.055,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "ICG_X1",
+            "family": "ICG",
+            "kind": "clock_gating",
+            "strength": 1,
+            "sites": 8,
+            "inputs": [
+                "CLK",
+                "EN"
+            ],
+            "outputs": [
+                "GCLK"
+            ],
+            "functions": {
+                "GCLK": "CLK & IQ"
+            },
+            "clock": "CLK",
+            "enable": "EN",
+            "test_enable": null,
+            "delay_ns": 0.03,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "ICG_X2",
+            "family": "ICG",
+            "kind": "clock_gating",
+            "strength": 2,
+            "sites": 10,
+            "inputs": [
+                "CLK",
+                "EN"
+            ],
+            "outputs": [
+                "GCLK"
+            ],
+            "functions": {
+                "GCLK": "CLK & IQ"
+            },
+            "clock": "CLK",
+            "enable": "EN",
+            "test_enable": null,
+            "delay_ns": 0.03,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "ICG_X4",
+            "family": "ICG",
+            "kind": "clock_gating",
+            "strength": 4,
+            "sites": 14,
+            "inputs": [
+                "CLK",
+                "EN"
+            ],
+            "outputs": [
+                "GCLK"
+            ],
+            "functions": {
+                "GCLK": "CLK & IQ"
+            },
+            "clock": "CLK",
+            "enable": "EN",
+            "test_enable": null,
+            "delay_ns": 0.03,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "ICG_X8",
+            "family": "ICG",
+            "kind": "clock_gating",
+            "strength": 8,
+            "sites": 22,
+            "inputs": [
+                "CLK",
+                "EN"
+            ],
+            "outputs": [
+                "GCLK"
+            ],
+            "functions": {
+                "GCLK": "CLK & IQ"
+            },
+            "clock": "CLK",
+            "enable": "EN",
+            "test_enable": null,
+            "delay_ns": 0.03,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "ICG_X12",
+            "family": "ICG",
+            "kind": "clock_gating",
+            "strength": 12,
+            "sites": 30,
+            "inputs": [
+                "CLK",
+                "EN"
+            ],
+            "outputs": [
+                "GCLK"
+            ],
+            "functions": {
+                "GCLK": "CLK & IQ"
+            },
+            "clock": "CLK",
+            "enable": "EN",
+            "test_enable": null,
+            "delay_ns": 0.03,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "ICGT_X1",
+            "family": "ICGT",
+            "kind": "clock_gating",
+            "strength": 1,
+            "sites": 10,
+            "inputs": [
+                "CLK",
+                "EN",
+                "TE"
+            ],
+            "outputs": [
+                "GCLK"
+            ],
+            "functions": {
+                "GCLK": "CLK & IQ"
+            },
+            "clock": "CLK",
+            "enable": "EN",
+            "test_enable": "TE",
+            "delay_ns": 0.03,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "ICGT_X2",
+            "family": "ICGT",
+            "kind": "clock_gating",
+            "strength": 2,
+            "sites": 12,
+            "inputs": [
+                "CLK",
+                "EN",
+                "TE"
+            ],
+            "outputs": [
+                "GCLK"
+            ],
+            "functions": {
+                "GCLK": "CLK & IQ"
+            },
+            "clock": "CLK",
+            "enable": "EN",
+            "test_enable": "TE",
+            "delay_ns": 0.03,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "ICGT_X4",
+            "family": "ICGT",
+            "kind": "clock_gating",
+            "strength": 4,
+            "sites": 16,
+            "inputs": [
+                "CLK",
+                "EN",
+                "TE"
+            ],
+            "outputs": [
+                "GCLK"
+            ],
+            "functions": {
+                "GCLK": "CLK & IQ"
+            },
+            "clock": "CLK",
+            "enable": "EN",
+            "test_enable": "TE",
+            "delay_ns": 0.03,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "ICGT_X8",
+            "family": "ICGT",
+            "kind": "clock_gating",
+            "strength": 8,
+            "sites": 24,
+            "inputs": [
+                "CLK",
+                "EN",
+                "TE"
+            ],
+            "outputs": [
+                "GCLK"
+            ],
+            "functions": {
+                "GCLK": "CLK & IQ"
+            },
+            "clock": "CLK",
+            "enable": "EN",
+            "test_enable": "TE",
+            "delay_ns": 0.03,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "ICGT_X12",
+            "family": "ICGT",
+            "kind": "clock_gating",
+            "strength": 12,
+            "sites": 32,
+            "inputs": [
+                "CLK",
+                "EN",
+                "TE"
+            ],
+            "outputs": [
+                "GCLK"
+            ],
+            "functions": {
+                "GCLK": "CLK & IQ"
+            },
+            "clock": "CLK",
+            "enable": "EN",
+            "test_enable": "TE",
+            "delay_ns": 0.03,
+            "setup_ns": 0.025,
+            "hold_ns": 0.01
+        },
+        {
+            "name": "TIEHI_X1",
+            "family": "TIEHI",
+            "kind": "tie",
+            "strength": 1,
+            "sites": 4,
+            "inputs": [],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "1"
+            }
+        },
+        {
+            "name": "TIELO_X1",
+            "family": "TIELO",
+            "kind": "tie",
+            "strength": 1,
+            "sites": 4,
+            "inputs": [],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "0"
+            }
+        },
+        {
+            "name": "TAP_X1",
+            "family": "TAP",
+            "kind": "physical",
+            "strength": 1,
+            "sites": 2,
+            "inputs": [],
+            "outputs": [],
+            "functions": {},
+            "lef_class": "CORE WELLTAP"
+        },
+        {
+            "name": "ENDCAP_X1",
+            "family": "ENDCAP",
+            "kind": "physical",
+            "strength": 1,
+            "sites": 2,
+            "inputs": [],
+            "outputs": [],
+            "functions": {},
+            "lef_class": "ENDCAP PRE"
+        },
+        {
+            "name": "FILL_X1",
+            "family": "FILL",
+            "kind": "physical",
+            "strength": 1,
+            "sites": 1,
+            "inputs": [],
+            "outputs": [],
+            "functions": {},
+            "lef_class": "CORE SPACER"
+        },
+        {
+            "name": "DECAP_X1",
+            "family": "DECAP",
+            "kind": "physical",
+            "strength": 1,
+            "sites": 4,
+            "inputs": [],
+            "outputs": [],
+            "functions": {},
+            "lef_class": "CORE SPACER"
+        }
+    ]
+}

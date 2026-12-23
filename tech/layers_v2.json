@@ -1,0 +1,140 @@
+{
+    "units": "nm",
+    "routing_layers": [
+        {
+            "name": "met1",
+            "direction": "HORIZONTAL",
+            "width": 28,
+            "spacing": 28,
+            "pitch": 64,
+            "offset": 32,
+            "thickness": 56
+        },
+        {
+            "name": "met2",
+            "direction": "VERTICAL",
+            "width": 28,
+            "spacing": 28,
+            "pitch": 64,
+            "offset": 32,
+            "thickness": 56
+        },
+        {
+            "name": "met3",
+            "direction": "HORIZONTAL",
+            "width": 28,
+            "spacing": 28,
+            "pitch": 64,
+            "offset": 32,
+            "thickness": 56
+        },
+        {
+            "name": "met4",
+            "direction": "VERTICAL",
+            "width": 36,
+            "spacing": 36,
+            "pitch": 80,
+            "offset": 40,
+            "thickness": 72
+        },
+        {
+            "name": "met5",
+            "direction": "HORIZONTAL",
+            "width": 36,
+            "spacing": 36,
+            "pitch": 80,
+            "offset": 40,
+            "thickness": 72
+        },
+        {
+            "name": "met6",
+            "direction": "VERTICAL",
+            "width": 56,
+            "spacing": 48,
+            "pitch": 112,
+            "offset": 56,
+            "thickness": 112
+        },
+        {
+            "name": "met7",
+            "direction": "HORIZONTAL",
+            "width": 56,
+            "spacing": 48,
+            "pitch": 112,
+            "offset": 56,
+            "thickness": 112
+        },
+        {
+            "name": "met8",
+            "direction": "VERTICAL",
+            "width": 80,
+            "spacing": 64,
+            "pitch": 160,
+            "offset": 80,
+            "thickness": 160
+        },
+        {
+            "name": "met9",
+            "direction": "HORIZONTAL",
+            "width": 80,
+            "spacing": 64,
+            "pitch": 160,
+            "offset": 80,
+            "thickness": 160
+        },
+        {
+            "name": "met10",
+            "direction": "VERTICAL",
+            "width": 120,
+            "spacing": 100,
+            "pitch": 240,
+            "offset": 120,
+            "thickness": 240
+        },
+        {
+            "name": "met11",
+            "direction": "HORIZONTAL",
+            "width": 120,
+            "spacing": 100,
+            "pitch": 240,
+            "offset": 120,
+            "thickness": 240
+        },
+        {
+            "name": "met12",
+            "direction": "VERTICAL",
+            "width": 180,
+            "spacing": 140,
+            "pitch": 360,
+            "offset": 180,
+            "thickness": 360
+        },
+        {
+            "name": "met13",
+            "direction": "HORIZONTAL",
+            "width": 180,
+            "spacing": 140,
+            "pitch": 360,
+            "offset": 180,
+            "thickness": 360
+        },
+        {
+            "name": "met14",
+            "direction": "VERTICAL",
+            "width": 400,
+            "spacing": 320,
+            "pitch": 800,
+            "offset": 400,
+            "thickness": 800
+        },
+        {
+            "name": "met15",
+            "direction": "HORIZONTAL",
+            "width": 400,
+            "spacing": 320,
+            "pitch": 800,
+            "offset": 400,
+            "thickness": 800
+        }
+    ]
+}

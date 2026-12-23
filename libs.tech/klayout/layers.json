@@ -1,0 +1,173 @@
+{
+  "note": "Viewer-only synthetic numbering; not foundry mask or stream-out assignments.",
+  "layers": [
+    {
+      "name": "met1",
+      "number": 1,
+      "kind": "metal"
+    },
+    {
+      "name": "via1",
+      "number": 2,
+      "kind": "cut"
+    },
+    {
+      "name": "met2",
+      "number": 3,
+      "kind": "metal"
+    },
+    {
+      "name": "via2",
+      "number": 4,
+      "kind": "cut"
+    },
+    {
+      "name": "met3",
+      "number": 5,
+      "kind": "metal"
+    },
+    {
+      "name": "via3",
+      "number": 6,
+      "kind": "cut"
+    },
+    {
+      "name": "met4",
+      "number": 7,
+      "kind": "metal"
+    },
+    {
+      "name": "via4",
+      "number": 8,
+      "kind": "cut"
+    },
+    {
+      "name": "met5",
+      "number": 9,
+      "kind": "metal"
+    },
+    {
+      "name": "via5",
+      "number": 10,
+      "kind": "cut"
+    },
+    {
+      "name": "met6",
+      "number": 11,
+      "kind": "metal"
+    },
+    {
+      "name": "via6",
+      "number": 12,
+      "kind": "cut"
+    },
+    {
+      "name": "met7",
+      "number": 13,
+      "kind": "metal"
+    },
+    {
+      "name": "via7",
+      "number": 14,
+      "kind": "cut"
+    },
+    {
+      "name": "met8",
+      "number": 15,
+      "kind": "metal"
+    },
+    {
+      "name": "via8",
+      "number": 16,
+      "kind": "cut"
+    },
+    {
+      "name": "met9",
+      "number": 17,
+      "kind": "metal"
+    },
+    {
+      "name": "via9",
+      "number": 18,
+      "kind": "cut"
+    },
+    {
+      "name": "met10",
+      "number": 19,
+      "kind": "metal"
+    },
+    {
+      "name": "via10",
+      "number": 20,
+      "kind": "cut"
+    },
+    {
+      "name": "met11",
+      "number": 21,
+      "kind": "metal"
+    },
+    {
+      "name": "via11",
+      "number": 22,
+      "kind": "cut"
+    },
+    {
+      "name": "met12",
+      "number": 23,
+      "kind": "metal"
+    },
+    {
+      "name": "via12",
+      "number": 24,
+      "kind": "cut"
+    },
+    {
+      "name": "met13",
+      "number": 25,
+      "kind": "metal"
+    },
+    {
+      "name": "via13",
+      "number": 26,
+      "kind": "cut"
+    },
+    {
+      "name": "met14",
+      "number": 27,
+      "kind": "metal"
+    },
+    {
+      "name": "via14",
+      "number": 28,
+      "kind": "cut"
+    },
+    {
+      "name": "met15",
+      "number": 29,
+      "kind": "metal"
+    },
+    {
+      "name": "OUTLINE",
+      "number": 1000,
+      "kind": "outline"
+    },
+    {
+      "name": "PLACEMENT_BLK",
+      "number": 1001,
+      "kind": "blockage"
+    },
+    {
+      "name": "REGIONS",
+      "number": 1002,
+      "kind": "region"
+    }
+  ],
+  "datatypes": {
+    "drawing": 0,
+    "pin": 1,
+    "label": 2,
+    "obstruction": 3,
+    "blockage": 4,
+    "fill": 5
+  }
+}

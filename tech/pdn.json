@@ -1,0 +1,73 @@
+
+{
+    "power_net": "VDD",
+    "ground_net": "VSS",
+    "voltage_domain": "CORE",
+    "grid_name": "core_grid",
+
+    "rails": {
+        "layer": "met1",
+        "width": 0.048
+    },
+
+    "stripes": [
+        {
+            "layer": "met4",
+            "width": 0.160,
+            "pitch": 8.0,
+            "spacing": 0.320,
+            "offset": 0.4
+        },
+        {
+            "layer": "met5",
+            "width": 0.240,
+            "pitch": 8.0,
+            "spacing": 0.480,
+            "offset": 0.4
+        },
+        {
+            "layer": "met10",
+            "width": 0.720,
+            "pitch": 24.0,
+            "spacing": 1.440,
+            "offset": 1.2
+        },
+        {
+            "layer": "met11",
+            "width": 0.720,
+            "pitch": 24.0,
+            "spacing": 1.440,
+            "offset": 1.2
+        },
+        {
+            "layer": "met14",
+            "width": 2.400,
+            "pitch": 48.0,
+            "spacing": 4.800,
+            "offset": 4.0
+        },
+        {
+            "layer": "met15",
+            "width": 2.400,
+            "pitch": 48.0,
+            "spacing": 4.800,
+            "offset": 4.0
+        }
+    ],
+
+    "profiles": {
+        "local": [
+            "met1", "met4", "met5"
+        ],
+        "medium": [
+            "met1", "met4", "met5",
+            "met10", "met11"
+        ],
+        "full": [
+            "met1", "met4", "met5",
+            "met10", "met11",
+            "met14", "met15"
+        ]
+    }
+}
+

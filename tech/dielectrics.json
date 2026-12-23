@@ -1,0 +1,66 @@
+{
+    "vacuum_permittivity_f_per_m": 8.8541878128e-12,
+    "fringe_coefficient": 0.5,
+    "layers": {
+        "met1": {
+            "height_nm": 64,
+            "epsilon_r": 2.7
+        },
+        "met2": {
+            "height_nm": 64,
+            "epsilon_r": 2.7
+        },
+        "met3": {
+            "height_nm": 64,
+            "epsilon_r": 2.7
+        },
+        "met4": {
+            "height_nm": 80,
+            "epsilon_r": 2.7
+        },
+        "met5": {
+            "height_nm": 80,
+            "epsilon_r": 2.7
+        },
+        "met6": {
+            "height_nm": 112,
+            "epsilon_r": 2.7
+        },
+        "met7": {
+            "height_nm": 112,
+            "epsilon_r": 2.7
+        },
+        "met8": {
+            "height_nm": 160,
+            "epsilon_r": 2.8
+        },
+        "met9": {
+            "height_nm": 160,
+            "epsilon_r": 2.8
+        },
+        "met10": {
+            "height_nm": 240,
+            "epsilon_r": 2.8
+        },
+        "met11": {
+            "height_nm": 240,
+            "epsilon_r": 2.8
+        },
+        "met12": {
+            "height_nm": 360,
+            "epsilon_r": 3.0
+        },
+        "met13": {
+            "height_nm": 360,
+            "epsilon_r": 3.0
+        },
+        "met14": {
+            "height_nm": 800,
+            "epsilon_r": 3.5
+        },
+        "met15": {
+            "height_nm": 800,
+            "epsilon_r": 3.5
+        }
+    }
+}

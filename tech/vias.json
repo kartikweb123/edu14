@@ -1,0 +1,118 @@
+{
+    "units": "nm",
+    "resistance_units": "ohm",
+    "vias": [
+        {
+            "name": "via1",
+            "cut_size": 20,
+            "cut_spacing": 28,
+            "lower_enclosure": 4,
+            "upper_enclosure": 4,
+            "resistance": 10.0
+        },
+        {
+            "name": "via2",
+            "cut_size": 20,
+            "cut_spacing": 28,
+            "lower_enclosure": 4,
+            "upper_enclosure": 4,
+            "resistance": 10.0
+        },
+        {
+            "name": "via3",
+            "cut_size": 20,
+            "cut_spacing": 28,
+            "lower_enclosure": 4,
+            "upper_enclosure": 8,
+            "resistance": 10.0
+        },
+        {
+            "name": "via4",
+            "cut_size": 24,
+            "cut_spacing": 36,
+            "lower_enclosure": 6,
+            "upper_enclosure": 6,
+            "resistance": 8.0
+        },
+        {
+            "name": "via5",
+            "cut_size": 24,
+            "cut_spacing": 36,
+            "lower_enclosure": 6,
+            "upper_enclosure": 16,
+            "resistance": 8.0
+        },
+        {
+            "name": "via6",
+            "cut_size": 40,
+            "cut_spacing": 48,
+            "lower_enclosure": 8,
+            "upper_enclosure": 8,
+            "resistance": 4.0
+        },
+        {
+            "name": "via7",
+            "cut_size": 40,
+            "cut_spacing": 48,
+            "lower_enclosure": 8,
+            "upper_enclosure": 20,
+            "resistance": 4.0
+        },
+        {
+            "name": "via8",
+            "cut_size": 56,
+            "cut_spacing": 64,
+            "lower_enclosure": 12,
+            "upper_enclosure": 12,
+            "resistance": 2.0
+        },
+        {
+            "name": "via9",
+            "cut_size": 56,
+            "cut_spacing": 64,
+            "lower_enclosure": 12,
+            "upper_enclosure": 32,
+            "resistance": 2.0
+        },
+        {
+            "name": "via10",
+            "cut_size": 80,
+            "cut_spacing": 100,
+            "lower_enclosure": 20,
+            "upper_enclosure": 20,
+            "resistance": 1.0
+        },
+        {
+            "name": "via11",
+            "cut_size": 80,
+            "cut_spacing": 100,
+            "lower_enclosure": 20,
+            "upper_enclosure": 50,
+            "resistance": 1.0
+        },
+        {
+            "name": "via12",
+            "cut_size": 120,
+            "cut_spacing": 140,
+            "lower_enclosure": 30,
+            "upper_enclosure": 30,
+            "resistance": 0.5
+        },
+        {
+            "name": "via13",
+            "cut_size": 120,
+            "cut_spacing": 140,
+            "lower_enclosure": 30,
+            "upper_enclosure": 140,
+            "resistance": 0.5
+        },
+        {
+            "name": "via14",
+            "cut_size": 280,
+            "cut_spacing": 320,
+            "lower_enclosure": 60,
+            "upper_enclosure": 60,
+            "resistance": 0.1
+        }
+    ]
+}
