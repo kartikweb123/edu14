@@ -12,11 +12,12 @@ from build_routing_graph import UnionFind
 
 
 DESIGN = os.environ.get("EDU14_DESIGN", "inverter")
+CORNER = os.environ.get("EDU14_CORNER", "tt_025C_0v80")
 
 INPUT = Path(f"build/{DESIGN}_routing_graph.json")
 OUTPUT = Path(f"build/{DESIGN}_rc.json")
 
-RC_MODEL = Path("tech/rc.json")
+RC_MODEL = Path(f"tech/rc_{CORNER}.json")
 
 
 def wire_rc(edge, model, dbu):
@@ -308,9 +309,9 @@ def main():
 
     result = {
         "design": data["design"],
-        "corner": model.get(
-            "corner", "tt_025C_0v80"
-        ),
+        "corner": model["corner"],
+        "pvt": model["pvt"],
+        "wire_scaling": model["wire_scaling"],
         "dbu_per_micron": dbu,
         "units": expected_units,
         "nets": [],

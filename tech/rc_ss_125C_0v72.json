@@ -1,0 +1,228 @@
+{
+    "technology": "edu14",
+    "corner": "ss_125C_0v72",
+    "pvt": {
+        "process": "SS",
+        "voltage": 0.72,
+        "temperature_c": 125
+    },
+    "wire_scaling": {
+        "resistance": 1.42,
+        "capacitance": 1.12
+    },
+    "units": {
+        "length": "um",
+        "resistance": "ohm",
+        "capacitance": "pf"
+    },
+    "layers": {
+        "met1": {
+            "width_nm": 28,
+            "thickness_nm": 56,
+            "sheet_resistance_ohm_sq": 1.014285714285714,
+            "resistance_ohm_per_um": 36.22448979591836,
+            "area_capacitance_pf_per_um2": 0.0004183603741548,
+            "edge_capacitance_pf_per_um": 1.3387531972953604e-05,
+            "ground_capacitance_pf_per_um": 3.8489154422241606e-05,
+            "coupling_capacitance_pf_per_um": 5.3550127891814415e-05
+        },
+        "met2": {
+            "width_nm": 28,
+            "thickness_nm": 56,
+            "sheet_resistance_ohm_sq": 1.014285714285714,
+            "resistance_ohm_per_um": 36.22448979591836,
+            "area_capacitance_pf_per_um2": 0.0004183603741548,
+            "edge_capacitance_pf_per_um": 1.3387531972953604e-05,
+            "ground_capacitance_pf_per_um": 3.8489154422241606e-05,
+            "coupling_capacitance_pf_per_um": 5.3550127891814415e-05
+        },
+        "met3": {
+            "width_nm": 28,
+            "thickness_nm": 56,
+            "sheet_resistance_ohm_sq": 1.014285714285714,
+            "resistance_ohm_per_um": 36.22448979591836,
+            "area_capacitance_pf_per_um2": 0.0004183603741548,
+            "edge_capacitance_pf_per_um": 1.3387531972953604e-05,
+            "ground_capacitance_pf_per_um": 3.8489154422241606e-05,
+            "coupling_capacitance_pf_per_um": 5.3550127891814415e-05
+        },
+        "met4": {
+            "width_nm": 36,
+            "thickness_nm": 72,
+            "sheet_resistance_ohm_sq": 0.7888888888888888,
+            "resistance_ohm_per_um": 21.913580246913572,
+            "area_capacitance_pf_per_um2": 0.0003346882993238401,
+            "edge_capacitance_pf_per_um": 1.3387531972953604e-05,
+            "ground_capacitance_pf_per_um": 3.8823842721565454e-05,
+            "coupling_capacitance_pf_per_um": 5.3550127891814415e-05
+        },
+        "met5": {
+            "width_nm": 36,
+            "thickness_nm": 72,
+            "sheet_resistance_ohm_sq": 0.7888888888888888,
+            "resistance_ohm_per_um": 21.913580246913572,
+            "area_capacitance_pf_per_um2": 0.0003346882993238401,
+            "edge_capacitance_pf_per_um": 1.3387531972953604e-05,
+            "ground_capacitance_pf_per_um": 3.8823842721565454e-05,
+            "coupling_capacitance_pf_per_um": 5.3550127891814415e-05
+        },
+        "met6": {
+            "width_nm": 56,
+            "thickness_nm": 112,
+            "sheet_resistance_ohm_sq": 0.507142857142857,
+            "resistance_ohm_per_um": 9.05612244897959,
+            "area_capacitance_pf_per_um2": 0.00023906307094560003,
+            "edge_capacitance_pf_per_um": 1.3387531972953604e-05,
+            "ground_capacitance_pf_per_um": 4.0162595918860806e-05,
+            "coupling_capacitance_pf_per_um": 6.247514920711681e-05
+        },
+        "met7": {
+            "width_nm": 56,
+            "thickness_nm": 112,
+            "sheet_resistance_ohm_sq": 0.507142857142857,
+            "resistance_ohm_per_um": 9.05612244897959,
+            "area_capacitance_pf_per_um2": 0.00023906307094560003,
+            "edge_capacitance_pf_per_um": 1.3387531972953604e-05,
+            "ground_capacitance_pf_per_um": 4.0162595918860806e-05,
+            "coupling_capacitance_pf_per_um": 6.247514920711681e-05
+        },
+        "met8": {
+            "width_nm": 80,
+            "thickness_nm": 160,
+            "sheet_resistance_ohm_sq": 0.355,
+            "resistance_ohm_per_um": 4.437499999999999,
+            "area_capacitance_pf_per_um2": 0.00017354208113088004,
+            "edge_capacitance_pf_per_um": 1.3883366490470402e-05,
+            "ground_capacitance_pf_per_um": 4.1650099471411206e-05,
+            "coupling_capacitance_pf_per_um": 6.941683245235199e-05
+        },
+        "met9": {
+            "width_nm": 80,
+            "thickness_nm": 160,
+            "sheet_resistance_ohm_sq": 0.355,
+            "resistance_ohm_per_um": 4.437499999999999,
+            "area_capacitance_pf_per_um2": 0.00017354208113088004,
+            "edge_capacitance_pf_per_um": 1.3883366490470402e-05,
+            "ground_capacitance_pf_per_um": 4.1650099471411206e-05,
+            "coupling_capacitance_pf_per_um": 6.941683245235199e-05
+        },
+        "met10": {
+            "width_nm": 120,
+            "thickness_nm": 240,
+            "sheet_resistance_ohm_sq": 0.23666666666666664,
+            "resistance_ohm_per_um": 1.9722222222222214,
+            "area_capacitance_pf_per_um2": 0.00011569472075391999,
+            "edge_capacitance_pf_per_um": 1.3883366490470402e-05,
+            "ground_capacitance_pf_per_um": 4.16500994714112e-05,
+            "coupling_capacitance_pf_per_um": 6.664015915425794e-05
+        },
+        "met11": {
+            "width_nm": 120,
+            "thickness_nm": 240,
+            "sheet_resistance_ohm_sq": 0.23666666666666664,
+            "resistance_ohm_per_um": 1.9722222222222214,
+            "area_capacitance_pf_per_um2": 0.00011569472075391999,
+            "edge_capacitance_pf_per_um": 1.3883366490470402e-05,
+            "ground_capacitance_pf_per_um": 4.16500994714112e-05,
+            "coupling_capacitance_pf_per_um": 6.664015915425794e-05
+        },
+        "met12": {
+            "width_nm": 180,
+            "thickness_nm": 360,
+            "sheet_resistance_ohm_sq": 0.15777777777777777,
+            "resistance_ohm_per_um": 0.876543209876543,
+            "area_capacitance_pf_per_um2": 8.263908625279999e-05,
+            "edge_capacitance_pf_per_um": 1.4875035525504002e-05,
+            "ground_capacitance_pf_per_um": 4.4625106576512e-05,
+            "coupling_capacitance_pf_per_um": 7.650018270259202e-05
+        },
+        "met13": {
+            "width_nm": 180,
+            "thickness_nm": 360,
+            "sheet_resistance_ohm_sq": 0.15777777777777777,
+            "resistance_ohm_per_um": 0.876543209876543,
+            "area_capacitance_pf_per_um2": 8.263908625279999e-05,
+            "edge_capacitance_pf_per_um": 1.4875035525504002e-05,
+            "ground_capacitance_pf_per_um": 4.4625106576512e-05,
+            "coupling_capacitance_pf_per_um": 7.650018270259202e-05
+        },
+        "met14": {
+            "width_nm": 400,
+            "thickness_nm": 800,
+            "sheet_resistance_ohm_sq": 0.071,
+            "resistance_ohm_per_um": 0.17749999999999996,
+            "area_capacitance_pf_per_um2": 4.338552028272001e-05,
+            "edge_capacitance_pf_per_um": 1.7354208113088e-05,
+            "ground_capacitance_pf_per_um": 5.206262433926401e-05,
+            "coupling_capacitance_pf_per_um": 8.677104056544003e-05
+        },
+        "met15": {
+            "width_nm": 400,
+            "thickness_nm": 800,
+            "sheet_resistance_ohm_sq": 0.071,
+            "resistance_ohm_per_um": 0.17749999999999996,
+            "area_capacitance_pf_per_um2": 4.338552028272001e-05,
+            "edge_capacitance_pf_per_um": 1.7354208113088e-05,
+            "ground_capacitance_pf_per_um": 5.206262433926401e-05,
+            "coupling_capacitance_pf_per_um": 8.677104056544003e-05
+        }
+    },
+    "vias": {
+        "via1": {
+            "resistance_ohm": 14.2,
+            "capacitance_pf": 0.0
+        },
+        "via2": {
+            "resistance_ohm": 14.2,
+            "capacitance_pf": 0.0
+        },
+        "via3": {
+            "resistance_ohm": 14.2,
+            "capacitance_pf": 0.0
+        },
+        "via4": {
+            "resistance_ohm": 11.36,
+            "capacitance_pf": 0.0
+        },
+        "via5": {
+            "resistance_ohm": 11.36,
+            "capacitance_pf": 0.0
+        },
+        "via6": {
+            "resistance_ohm": 5.68,
+            "capacitance_pf": 0.0
+        },
+        "via7": {
+            "resistance_ohm": 5.68,
+            "capacitance_pf": 0.0
+        },
+        "via8": {
+            "resistance_ohm": 2.84,
+            "capacitance_pf": 0.0
+        },
+        "via9": {
+            "resistance_ohm": 2.84,
+            "capacitance_pf": 0.0
+        },
+        "via10": {
+            "resistance_ohm": 1.42,
+            "capacitance_pf": 0.0
+        },
+        "via11": {
+            "resistance_ohm": 1.42,
+            "capacitance_pf": 0.0
+        },
+        "via12": {
+            "resistance_ohm": 0.71,
+            "capacitance_pf": 0.0
+        },
+        "via13": {
+            "resistance_ohm": 0.71,
+            "capacitance_pf": 0.0
+        },
+        "via14": {
+            "resistance_ohm": 0.142,
+            "capacitance_pf": 0.0
+        }
+    }
+}

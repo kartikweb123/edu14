@@ -1,0 +1,60 @@
+{
+    "technology": "edu14",
+    "nominal": "tt_025C_0v80",
+    "corners": [
+        {
+            "name": "tt_025C_0v80",
+            "process": "TT",
+            "voltage": 0.8,
+            "temperature_c": 25,
+            "liberty": {
+                "delay_scale": 1.0,
+                "transition_scale": 1.0,
+                "constraint_scale": 1.0,
+                "leakage_scale": 1.0,
+                "internal_energy_scale": 1.0,
+                "input_capacitance_scale": 1.0
+            },
+            "wire": {
+                "resistance_scale": 1.0,
+                "capacitance_scale": 1.0
+            }
+        },
+        {
+            "name": "ss_125C_0v72",
+            "process": "SS",
+            "voltage": 0.72,
+            "temperature_c": 125,
+            "liberty": {
+                "delay_scale": 1.55,
+                "transition_scale": 1.45,
+                "constraint_scale": 1.35,
+                "leakage_scale": 0.15,
+                "internal_energy_scale": 0.9,
+                "input_capacitance_scale": 0.95
+            },
+            "wire": {
+                "resistance_scale": 1.42,
+                "capacitance_scale": 1.12
+            }
+        },
+        {
+            "name": "ff_m40C_0v88",
+            "process": "FF",
+            "voltage": 0.88,
+            "temperature_c": -40,
+            "liberty": {
+                "delay_scale": 0.62,
+                "transition_scale": 0.68,
+                "constraint_scale": 0.72,
+                "leakage_scale": 7.0,
+                "internal_energy_scale": 0.72,
+                "input_capacitance_scale": 1.03
+            },
+            "wire": {
+                "resistance_scale": 0.72,
+                "capacitance_scale": 0.9
+            }
+        }
+    ]
+}

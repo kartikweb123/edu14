@@ -13,6 +13,7 @@ power = config["power_net"]
 ground = config["ground_net"]
 domain = config["voltage_domain"]
 grid = config["grid_name"]
+profile_pins = config.get("profile_pins", {})
 
 rails = config["rails"]
 
@@ -43,7 +44,13 @@ def generate(profile, layers):
         f"-power {power} -ground {ground}",
 
         "",
-        f"define_pdn_grid -name {grid} "
+        f"define_pdn_grid -name {grid}"
+        + (
+            " -pins {" + " ".join(profile_pins[profile]) + "}"
+            if profile_pins.get(profile)
+            else ""
+        )
+        + " "
         f"-voltage_domains {domain}",
 
         "",

@@ -4,6 +4,9 @@
     "ground_net": "VSS",
     "voltage_domain": "CORE",
     "grid_name": "core_grid",
+    "profile_pins": {
+        "full": ["met15"]
+    },
 
     "rails": {
         "layer": "met1",

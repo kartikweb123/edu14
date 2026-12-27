@@ -80,9 +80,15 @@ The GUI check expects all 29 physical drawing layers and writes
 `build/klayout/<top>.png`. Offscreen rendering was tested; interactive
 window display additionally needs a working desktop/WSLg display.
 
-## Verified on the routed PicoRV32 example
+## Current verification scope
 
-* All **149** library cells, including CLKBUF and X12 ICG variants.
+The current fixture is written to validate all **300** library cells,
+including the expanded gate, adder, enable-flop, and physical-cell variants.
+That check must be rerun in a KLayout environment. The following counts came
+from the earlier routed PicoRV32 example and also predate the library
+expansion:
+
+* The earlier example covered **149** library cells.
 * All **14** default vias, including cut dimensions and both metal enclosures.
 * All **29** physical layers.
 * **7,847** routed component instances, matching the DEF exactly.

@@ -1,4 +1,4 @@
-# Generated edu14 RC configuration
+# Generated edu14 RC configuration: tt_025C_0v80
 # Resistance: kohm/um
 # Capacitance: pF/um
 

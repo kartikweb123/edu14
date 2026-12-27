@@ -41,11 +41,11 @@ puts "Total cells   : $count"
 puts "Physical only : $physical_count"
 puts "Logical cells : [expr {$count - $physical_count}]"
 
-if {$count != 149} {
+if {$count != 300} {
     error "Incorrect cell count"
 }
 
-if {$physical_count != 4} {
+if {$physical_count != 14} {
     error "Incorrect physical cell count"
 }
 

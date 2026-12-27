@@ -5,9 +5,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "tech/cells.json"
 
-STRENGTHS = [1, 2, 4, 8]
-EXTENDED_STRENGTHS = [1, 2, 4, 8, 12, 16, 20]
-ICG_STRENGTHS = [1, 2, 4, 8, 12]
+DRIVE_STRENGTHS = [1, 2, 4, 6, 8, 12]
+EXTENDED_STRENGTHS = [1, 2, 3, 4, 6, 8, 12, 16, 20, 24]
+CLOCK_BUFFER_STRENGTHS = [8, 12, 16, 20, 24, 32]
+ICG_STRENGTHS = [1, 2, 4, 6, 8, 12]
 
 cells = []
 
@@ -57,7 +58,7 @@ for family in ["INV", "BUF"]:
 
 
 # Global-clock buffers, reserved for explicit instantiation rather than CTS.
-for strength in [12, 20, 24]:
+for strength in CLOCK_BUFFER_STRENGTHS:
     add_cell(
         name=f"CLKBUF_X{strength}",
         family="CLKBUF",
@@ -93,7 +94,7 @@ for family, (operator, invert, delay) in GATES.items():
         if invert:
             expression = f"!({expression})"
 
-        for strength in STRENGTHS:
+        for strength in DRIVE_STRENGTHS:
             add_cell(
                 name=f"{family}{count}_X{strength}",
                 family=f"{family}{count}",
@@ -105,6 +106,40 @@ for family, (operator, invert, delay) in GATES.items():
                 functions={"Y": expression},
                 delay_ns=delay + 0.005 * (count - 2),
             )
+
+
+# Inverting and non-inverting compound gates used heavily by synthesis.
+COMPLEX_GATES = {
+    "AOI21": ("A1", "A2", "B"),
+    "OAI21": ("A1", "A2", "B"),
+    "AOI22": ("A1", "A2", "B1", "B2"),
+    "OAI22": ("A1", "A2", "B1", "B2"),
+    "AO22":  ("A1", "A2", "B1", "B2"),
+    "OA22":  ("A1", "A2", "B1", "B2"),
+}
+
+COMPLEX_FUNCTIONS = {
+    "AOI21": "!((A1 & A2) | B)",
+    "OAI21": "!((A1 | A2) & B)",
+    "AOI22": "!((A1 & A2) | (B1 & B2))",
+    "OAI22": "!((A1 | A2) & (B1 | B2))",
+    "AO22":  "((A1 & A2) | (B1 & B2))",
+    "OA22":  "((A1 | A2) & (B1 | B2))",
+}
+
+for family, inputs in COMPLEX_GATES.items():
+    for strength in DRIVE_STRENGTHS:
+        add_cell(
+            name=f"{family}_X{strength}",
+            family=family,
+            kind="combinational",
+            strength=strength,
+            sites=2 + len(inputs) * strength,
+            inputs=list(inputs),
+            outputs=["Y"],
+            functions={"Y": COMPLEX_FUNCTIONS[family]},
+            delay_ns=0.035,
+        )
 
 
 # Multiplexers.
@@ -132,7 +167,7 @@ for count in [2, 4, 8]:
 
     expression = mux_expression(data, selects)
 
-    for strength in STRENGTHS:
+    for strength in DRIVE_STRENGTHS:
         add_cell(
             name=f"MUX{count}_X{strength}",
             family=f"MUX{count}",
@@ -143,6 +178,33 @@ for count in [2, 4, 8]:
             outputs=["Y"],
             functions={"Y": expression},
             delay_ns=0.035 + 0.015 * (select_count - 1),
+        )
+
+
+# Half and full adders.
+for family, inputs, functions, delay in [
+    ("HA", ["A", "B"], {"S": "A ^ B", "CO": "A & B"}, 0.040),
+    (
+        "FA",
+        ["A", "B", "CI"],
+        {
+            "S": "A ^ B ^ CI",
+            "CO": "(A & B) | (A & CI) | (B & CI)",
+        },
+        0.055,
+    ),
+]:
+    for strength in DRIVE_STRENGTHS:
+        add_cell(
+            name=f"{family}_X{strength}",
+            family=family,
+            kind="combinational",
+            strength=strength,
+            sites=2 + len(inputs) * strength,
+            inputs=list(inputs),
+            outputs=list(functions),
+            functions=dict(functions),
+            delay_ns=delay,
         )
 
 
@@ -166,7 +228,7 @@ for scan in [False, True]:
         if scan:
             inputs += ["SI", "SE"]
 
-        for strength in STRENGTHS:
+        for strength in DRIVE_STRENGTHS:
             suffix = "" if bits == 1 else str(bits)
 
             sites = (
@@ -193,6 +255,35 @@ for scan in [False, True]:
                 setup_ns=0.025,
                 hold_ns=0.010,
             )
+
+
+# Clock-enabled flip-flops. These expose an integrated enable pin so a
+# synthesis flow can choose them instead of building an external mux.
+for bits in [1, 2, 4, 8]:
+    data = ["D"] if bits == 1 else [f"D{i}" for i in range(bits)]
+    outputs = ["Q"] if bits == 1 else [f"Q{i}" for i in range(bits)]
+
+    for strength in DRIVE_STRENGTHS:
+        suffix = "" if bits == 1 else str(bits)
+        sites = 6 + 4 * bits + 2 * bits * (strength - 1)
+
+        add_cell(
+            name=f"EDFF{suffix}_X{strength}",
+            family="EDFF",
+            kind="sequential",
+            strength=strength,
+            sites=sites,
+            inputs=data + ["CLK", "EN"],
+            outputs=outputs,
+            bits=bits,
+            scan=False,
+            clock="CLK",
+            data_pins=data,
+            enable_pin="EN",
+            delay_ns=0.060,
+            setup_ns=0.025,
+            hold_ns=0.010,
+        )
 
 
 # Integrated clock gates for positive-edge clocked logic.
@@ -235,18 +326,28 @@ for family, value in [("TIEHI", "1"), ("TIELO", "0")]:
 
 # Physical-only cells.
 PHYSICAL = [
-    ("TAP",    2, "CORE WELLTAP"),
-    ("ENDCAP", 2, "ENDCAP PRE"),
-    ("FILL",   1, "CORE SPACER"),
-    ("DECAP",  4, "CORE SPACER"),
+    ("TAP",    1,  2, "CORE WELLTAP"),
+    ("TAP",    2,  4, "CORE WELLTAP"),
+    ("TAP",    4,  8, "CORE WELLTAP"),
+    ("ENDCAP", 1,  2, "ENDCAP PRE"),
+    ("ENDCAP", 2,  4, "ENDCAP PRE"),
+    ("ENDCAP", 4,  8, "ENDCAP PRE"),
+    ("FILL",   1,  1, "CORE SPACER"),
+    ("FILL",   2,  2, "CORE SPACER"),
+    ("FILL",   4,  4, "CORE SPACER"),
+    ("FILL",   8,  8, "CORE SPACER"),
+    ("DECAP",  2,  2, "CORE SPACER"),
+    ("DECAP",  4,  4, "CORE SPACER"),
+    ("DECAP",  8,  8, "CORE SPACER"),
+    ("DECAP", 16, 16, "CORE SPACER"),
 ]
 
-for family, sites, lef_class in PHYSICAL:
+for family, strength, sites, lef_class in PHYSICAL:
     add_cell(
-        name=f"{family}_X1",
+        name=f"{family}_X{strength}",
         family=family,
         kind="physical",
-        strength=1,
+        strength=strength,
         sites=sites,
         inputs=[],
         outputs=[],
@@ -254,8 +355,7 @@ for family, sites, lef_class in PHYSICAL:
     )
 
 
-assert len(cells) == 149
-assert len({cell["name"] for cell in cells}) == 149
+assert len(cells) == len({cell["name"] for cell in cells})
 
 OUTPUT.write_text(
     json.dumps({"cells": cells}, indent=4) + "\n"

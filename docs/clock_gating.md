@@ -1,11 +1,11 @@
 # Integrated clock gates
 
-The library includes ten synthetic ICG cells:
+The library includes twelve synthetic ICG cells:
 
 | Family | Strengths | Inputs | Output |
 | --- | --- | --- | --- |
-| `ICG` | X1, X2, X4, X8, X12 | CLK, EN | GCLK |
-| `ICGT` | X1, X2, X4, X8, X12 | CLK, EN, TE | GCLK |
+| `ICG` | X1, X2, X4, X6, X8, X12 | CLK, EN | GCLK |
+| `ICGT` | X1, X2, X4, X6, X8, X12 | CLK, EN, TE | GCLK |
 
 These gate clocks for positive-edge-triggered logic. A low-transparent
 latch captures `EN` (`EN | TE` for ICGT), and `GCLK = CLK & latched_enable`.
@@ -28,8 +28,9 @@ placeholders**, not transistor-level characterization or signoff data.
 
 ## Global-clock buffers (not CTS buffers)
 
-`CLKBUF_X12`, `CLKBUF_X20`, and `CLKBUF_X24` are non-inverting buffers
-with input `A` and output `Y`. LEF marks A as CLOCK and Y as SIGNAL:
+`CLKBUF_X8`, `CLKBUF_X12`, `CLKBUF_X16`, `CLKBUF_X20`, `CLKBUF_X24`,
+and `CLKBUF_X32` are non-inverting buffers with input `A` and output `Y`.
+LEF marks A as CLOCK and Y as SIGNAL:
 the installed TritonCTS requires characterization buffer outputs to be
 SIGNAL mterms. Clock intent is carried by the design nets and Liberty.
 Liberty marks A as a clock input. Their synthetic rise/fall delays and output

@@ -92,6 +92,14 @@ def main():
         help="Output SPEF file",
     )
 
+    parser.add_argument(
+        "--corner",
+        default=os.environ.get(
+            "EDU14_CORNER", "tt_025C_0v80"
+        ),
+        help="EDU14 PVT corner used for cell and wire delays",
+    )
+
     args = parser.parse_args()
 
     design = args.design
@@ -111,6 +119,18 @@ def main():
 
     if not odb.is_file():
         raise FileNotFoundError(odb)
+
+    if not re.fullmatch(
+        r"[A-Za-z0-9_.-]+", args.corner
+    ):
+        raise RuntimeError("Invalid corner identifier")
+
+    rc_model = (
+        ROOT / "tech" / f"rc_{args.corner}.json"
+    )
+
+    if not rc_model.is_file():
+        raise FileNotFoundError(rc_model)
 
     openroad = shutil.which("openroad")
 
@@ -136,6 +156,7 @@ def main():
     env["EDU14_DESIGN"] = design
     env["EDU14_ODB"] = str(odb)
     env["EDU14_SPEF"] = str(output)
+    env["EDU14_CORNER"] = args.corner
 
     python = sys.executable
 
@@ -196,6 +217,7 @@ def main():
     print("EDU14 RC EXTRACTION COMPLETED")
     print("Design:", design)
     print("ODB:", odb)
+    print("Corner:", args.corner)
     print("SPEF:", output)
     print("Size:", output.stat().st_size, "bytes")
     print(f"Total runtime: {elapsed:.2f} seconds")

@@ -94,6 +94,12 @@ def generate_cell(cell, blackbox=False):
             else:
                 expression = data
 
+            enable = cell.get("enable_pin")
+            if enable:
+                expression = (
+                    f"{enable} ? {data} : {output}"
+                )
+
             lines.append(
                 f"        {output} <= {expression};"
             )
@@ -117,7 +123,11 @@ for filename, blackbox in [
         if cell["kind"] != "physical"
     ]
 
-    assert len(modules) == 145
+    expected = sum(
+        cell["kind"] != "physical"
+        for cell in cells
+    )
+    assert len(modules) == expected
 
     path = OUTPUT / filename
     path.write_text("\n\n".join(modules) + "\n")

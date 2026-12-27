@@ -1,4 +1,5 @@
 
+import json
 import re
 from pathlib import Path
 
@@ -12,6 +13,16 @@ lib = (
     ROOT / "libs.ref/edu14_sc/lib"
     / "edu14_sc__tt_025C_0v80.lib"
 ).read_text()
+
+catalog = json.loads(
+    (ROOT / "tech/cells.json").read_text()
+)["cells"]
+expected_total = len(catalog)
+expected_physical = sum(
+    cell["kind"] == "physical"
+    for cell in catalog
+)
+expected_logical = expected_total - expected_physical
 
 lef_areas = {}
 lib_areas = {}
@@ -55,9 +66,9 @@ print(f"Area errors   : {len(errors)}")
 for error in errors:
     print(error)
 
-assert len(lef_areas) == 149
-assert len(lib_areas) == 145
-assert len(physical) == 4
+assert len(lef_areas) == expected_total
+assert len(lib_areas) == expected_logical
+assert len(physical) == expected_physical
 assert not errors
 
 print("EDU14 CELL AREA CHECK PASS")
