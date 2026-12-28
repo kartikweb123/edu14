@@ -479,6 +479,144 @@
             "delay_ns": 0.02
         },
         {
+            "name": "CLKINV_X8",
+            "family": "CLKINV",
+            "kind": "combinational",
+            "strength": 8,
+            "sites": 10,
+            "inputs": [
+                "A"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!A"
+            },
+            "clock": "A",
+            "clock_outputs": [
+                "Y"
+            ],
+            "clock_inverter": true,
+            "dont_use": true,
+            "delay_ns": 0.02
+        },
+        {
+            "name": "CLKINV_X12",
+            "family": "CLKINV",
+            "kind": "combinational",
+            "strength": 12,
+            "sites": 14,
+            "inputs": [
+                "A"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!A"
+            },
+            "clock": "A",
+            "clock_outputs": [
+                "Y"
+            ],
+            "clock_inverter": true,
+            "dont_use": true,
+            "delay_ns": 0.02
+        },
+        {
+            "name": "CLKINV_X16",
+            "family": "CLKINV",
+            "kind": "combinational",
+            "strength": 16,
+            "sites": 18,
+            "inputs": [
+                "A"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!A"
+            },
+            "clock": "A",
+            "clock_outputs": [
+                "Y"
+            ],
+            "clock_inverter": true,
+            "dont_use": true,
+            "delay_ns": 0.02
+        },
+        {
+            "name": "CLKINV_X20",
+            "family": "CLKINV",
+            "kind": "combinational",
+            "strength": 20,
+            "sites": 22,
+            "inputs": [
+                "A"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!A"
+            },
+            "clock": "A",
+            "clock_outputs": [
+                "Y"
+            ],
+            "clock_inverter": true,
+            "dont_use": true,
+            "delay_ns": 0.02
+        },
+        {
+            "name": "CLKINV_X24",
+            "family": "CLKINV",
+            "kind": "combinational",
+            "strength": 24,
+            "sites": 26,
+            "inputs": [
+                "A"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!A"
+            },
+            "clock": "A",
+            "clock_outputs": [
+                "Y"
+            ],
+            "clock_inverter": true,
+            "dont_use": true,
+            "delay_ns": 0.02
+        },
+        {
+            "name": "CLKINV_X32",
+            "family": "CLKINV",
+            "kind": "combinational",
+            "strength": 32,
+            "sites": 34,
+            "inputs": [
+                "A"
+            ],
+            "outputs": [
+                "Y"
+            ],
+            "functions": {
+                "Y": "!A"
+            },
+            "clock": "A",
+            "clock_outputs": [
+                "Y"
+            ],
+            "clock_inverter": true,
+            "dont_use": true,
+            "delay_ns": 0.02
+        },
+        {
             "name": "NAND2_X1",
             "family": "NAND2",
             "kind": "combinational",
@@ -6329,6 +6467,7 @@
             "clock": "CLK",
             "enable": "EN",
             "test_enable": null,
+            "dont_use": true,
             "delay_ns": 0.03,
             "setup_ns": 0.025,
             "hold_ns": 0.01
@@ -6352,6 +6491,7 @@
             "clock": "CLK",
             "enable": "EN",
             "test_enable": null,
+            "dont_use": true,
             "delay_ns": 0.03,
             "setup_ns": 0.025,
             "hold_ns": 0.01
@@ -6375,6 +6515,7 @@
             "clock": "CLK",
             "enable": "EN",
             "test_enable": null,
+            "dont_use": true,
             "delay_ns": 0.03,
             "setup_ns": 0.025,
             "hold_ns": 0.01
@@ -6398,6 +6539,7 @@
             "clock": "CLK",
             "enable": "EN",
             "test_enable": null,
+            "dont_use": true,
             "delay_ns": 0.03,
             "setup_ns": 0.025,
             "hold_ns": 0.01
@@ -6421,6 +6563,7 @@
             "clock": "CLK",
             "enable": "EN",
             "test_enable": null,
+            "dont_use": true,
             "delay_ns": 0.03,
             "setup_ns": 0.025,
             "hold_ns": 0.01
@@ -6444,6 +6587,7 @@
             "clock": "CLK",
             "enable": "EN",
             "test_enable": null,
+            "dont_use": true,
             "delay_ns": 0.03,
             "setup_ns": 0.025,
             "hold_ns": 0.01
@@ -6468,6 +6612,7 @@
             "clock": "CLK",
             "enable": "EN",
             "test_enable": "TE",
+            "dont_use": true,
             "delay_ns": 0.03,
             "setup_ns": 0.025,
             "hold_ns": 0.01
@@ -6492,6 +6637,7 @@
             "clock": "CLK",
             "enable": "EN",
             "test_enable": "TE",
+            "dont_use": true,
             "delay_ns": 0.03,
             "setup_ns": 0.025,
             "hold_ns": 0.01
@@ -6516,6 +6662,7 @@
             "clock": "CLK",
             "enable": "EN",
             "test_enable": "TE",
+            "dont_use": true,
             "delay_ns": 0.03,
             "setup_ns": 0.025,
             "hold_ns": 0.01
@@ -6540,6 +6687,7 @@
             "clock": "CLK",
             "enable": "EN",
             "test_enable": "TE",
+            "dont_use": true,
             "delay_ns": 0.03,
             "setup_ns": 0.025,
             "hold_ns": 0.01
@@ -6564,6 +6712,7 @@
             "clock": "CLK",
             "enable": "EN",
             "test_enable": "TE",
+            "dont_use": true,
             "delay_ns": 0.03,
             "setup_ns": 0.025,
             "hold_ns": 0.01
@@ -6588,6 +6737,7 @@
             "clock": "CLK",
             "enable": "EN",
             "test_enable": "TE",
+            "dont_use": true,
             "delay_ns": 0.03,
             "setup_ns": 0.025,
             "hold_ns": 0.01

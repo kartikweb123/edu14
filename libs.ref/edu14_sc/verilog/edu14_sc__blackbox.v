@@ -285,6 +285,72 @@ module CLKBUF_X32 (
 endmodule
 
 (* blackbox *)
+module CLKINV_X8 (
+    input wire A,
+    output wire Y
+`ifdef USE_POWER_PINS
+    , input wire VDD
+    , input wire VSS
+`endif
+);
+endmodule
+
+(* blackbox *)
+module CLKINV_X12 (
+    input wire A,
+    output wire Y
+`ifdef USE_POWER_PINS
+    , input wire VDD
+    , input wire VSS
+`endif
+);
+endmodule
+
+(* blackbox *)
+module CLKINV_X16 (
+    input wire A,
+    output wire Y
+`ifdef USE_POWER_PINS
+    , input wire VDD
+    , input wire VSS
+`endif
+);
+endmodule
+
+(* blackbox *)
+module CLKINV_X20 (
+    input wire A,
+    output wire Y
+`ifdef USE_POWER_PINS
+    , input wire VDD
+    , input wire VSS
+`endif
+);
+endmodule
+
+(* blackbox *)
+module CLKINV_X24 (
+    input wire A,
+    output wire Y
+`ifdef USE_POWER_PINS
+    , input wire VDD
+    , input wire VSS
+`endif
+);
+endmodule
+
+(* blackbox *)
+module CLKINV_X32 (
+    input wire A,
+    output wire Y
+`ifdef USE_POWER_PINS
+    , input wire VDD
+    , input wire VSS
+`endif
+);
+endmodule
+
+(* blackbox *)
 module NAND2_X1 (
     input wire A,
     input wire B,

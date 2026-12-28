@@ -2,8 +2,9 @@
 
 module icg_tb;
     reg CLK, EN, TE;
-    wire [4:0] gated, test_gated;
+    wire [5:0] gated, test_gated;
     wire [2:0] buffered;
+    wire [2:0] inverted;
     integer before_enable, after_enable;
 
     ICG_X1 g1 (.CLK(CLK), .EN(EN), .GCLK(gated[0]));
@@ -11,14 +12,19 @@ module icg_tb;
     ICG_X4 g4 (.CLK(CLK), .EN(EN), .GCLK(gated[2]));
     ICG_X8 g8 (.CLK(CLK), .EN(EN), .GCLK(gated[3]));
     ICG_X12 g12 (.CLK(CLK), .EN(EN), .GCLK(gated[4]));
+    ICG_X6 g6 (.CLK(CLK), .EN(EN), .GCLK(gated[5]));
     ICGT_X1 t1 (.CLK(CLK), .EN(EN), .TE(TE), .GCLK(test_gated[0]));
     ICGT_X2 t2 (.CLK(CLK), .EN(EN), .TE(TE), .GCLK(test_gated[1]));
     ICGT_X4 t4 (.CLK(CLK), .EN(EN), .TE(TE), .GCLK(test_gated[2]));
     ICGT_X8 t8 (.CLK(CLK), .EN(EN), .TE(TE), .GCLK(test_gated[3]));
     ICGT_X12 t12 (.CLK(CLK), .EN(EN), .TE(TE), .GCLK(test_gated[4]));
+    ICGT_X6 t6 (.CLK(CLK), .EN(EN), .TE(TE), .GCLK(test_gated[5]));
     CLKBUF_X12 b12 (.A(CLK), .Y(buffered[0]));
     CLKBUF_X20 b20 (.A(CLK), .Y(buffered[1]));
     CLKBUF_X24 b24 (.A(CLK), .Y(buffered[2]));
+    CLKINV_X12 i12 (.A(CLK), .Y(inverted[0]));
+    CLKINV_X20 i20 (.A(CLK), .Y(inverted[1]));
+    CLKINV_X24 i24 (.A(CLK), .Y(inverted[2]));
 
     task check;
         input expected, test_expected;
@@ -26,8 +32,10 @@ module icg_tb;
             #1;
             if (buffered !== {3{CLK}})
                 $fatal(1, "Clock buffer mismatch at %t: %b", $time, buffered);
-            if (gated !== {5{expected}} ||
-                test_gated !== {5{test_expected}})
+            if (inverted !== {3{~CLK}})
+                $fatal(1, "Clock inverter mismatch at %t: %b", $time, inverted);
+            if (gated !== {6{expected}} ||
+                test_gated !== {6{test_expected}})
                 $fatal(1, "ICG mismatch at %t: gated=%b test=%b expected=%b/%b",
                        $time, gated, test_gated, expected, test_expected);
         end
@@ -64,7 +72,7 @@ module icg_tb;
                 CLK = 1;
                 check(after_enable[0], |after_enable[1:0]);
             end
-        $display("EDU14 CLOCK SIMULATION PASS (ten ICGs, three clock buffers)");
+        $display("EDU14 CLOCK SIMULATION PASS (twelve ICGs, three buffers, three inverters)");
         $finish;
     end
 endmodule

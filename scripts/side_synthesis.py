@@ -26,6 +26,12 @@ NEW_FAMILIES = {
     "FA",
     "EDFF",
 }
+CLOCK_FAMILIES = {
+    "CLKBUF",
+    "CLKINV",
+    "ICG",
+    "ICGT",
+}
 
 
 def run_yosys(yosys, script, cwd):
@@ -153,6 +159,17 @@ stat
                 f"Mapped unknown cells: {unknown_cells}"
             )
 
+        clock_devices = {
+            name: count
+            for name, count in sorted(distribution.items())
+            if CELL_BY_NAME.get(name, {}).get("family") in CLOCK_FAMILIES
+        }
+        if clock_devices:
+            raise RuntimeError(
+                f"Synthesis used forbidden clock devices for {corner}: "
+                f"{clock_devices}"
+            )
+
         selected_new = {
             name: count
             for name, count in sorted(distribution.items())
@@ -166,6 +183,7 @@ stat
             "cell_distribution": dict(
                 sorted(distribution.items())
             ),
+            "clock_devices_used": clock_devices,
             "selected_new_families": selected_new,
         }
 

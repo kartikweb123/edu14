@@ -77,7 +77,10 @@ for cell in cells:
         clock_pins = [cell.get("clock", "CLK")]
         # TritonCTS 2026-02 requires buffer OUTPUT mterms to be SIGNAL.
         # Clock intent is carried by the input and the design's clock nets.
-        if not cell.get("clock_buffer", False):
+        if not (
+            cell.get("clock_buffer", False)
+            or cell.get("clock_inverter", False)
+        ):
             clock_pins += cell.get("clock_outputs", [])
         if cell["kind"] == "clock_gating":
             clock_pins += cell["outputs"]

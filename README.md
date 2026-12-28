@@ -11,15 +11,16 @@ timing, and power values are educational placeholders.
 
 ## Current library
 
-The catalog contains 300 unique standard cells:
+The catalog contains 306 unique standard cells:
 
-- 200 combinational cells
+- 206 combinational cells
 - 72 sequential cells
 - 12 integrated clock gates
 - 2 tie cells
 - 14 physical-only cells
 
-Combinational support includes inverters and buffers, 2-4 input
+Combinational support includes inverters and buffers, clock buffers and
+clock inverters, 2-4 input
 AND/NAND/OR/NOR/XOR/XNOR gates, AOI21/OAI21/AOI22/OAI22/AO22/OA22 compound
 gates, 2/4/8-input multiplexers, and half/full adders. Sequential support
 includes single-bit and 2/4/8-bit DFFs, scan DFFs, and clock-enabled DFFs.
@@ -42,8 +43,10 @@ as nominal-corner aliases for compatibility.
 
 Yosys and ABC consume the companion
 `edu14_sc__<corner>__abc.lib` views. These views omit the MUX8 family,
-which triggers a crash in current standalone ABC builds. The full Liberty
-library retains MUX8 cells for OpenSTA and explicit instantiation.
+which triggers a crash in current standalone ABC builds, and omit every
+clock device (`CLKBUF_*`, `CLKINV_*`, `ICG_*`, and `ICGT_*`) so synthesis
+cannot select clock infrastructure. The full Liberty library retains those
+cells for OpenSTA, CTS, and explicit instantiation.
 
 ## Build and verify
 
@@ -63,7 +66,7 @@ behavioral model with an independently generated reference:
 python3 scripts/check_cell_equivalence.py --yosys /usr/bin/yosys
 ```
 
-It covers all 286 logical cells, including scan flops, enabled flops,
+It covers all 292 logical cells, including scan flops, enabled flops,
 multi-bit flops, adders, MUX8 functions, and integrated clock gates.
 
 ## Side synthesis
@@ -80,6 +83,8 @@ scripts/run_side_synthesis.sh
 ```
 
 The result identifies which expanded families Yosys selects automatically.
+The script fails if synthesis maps any clock buffer, clock inverter, or
+integrated clock gate.
 Complex cells that exist and parse correctly can still remain unselected if
 ABC considers a simpler mapping better.
 

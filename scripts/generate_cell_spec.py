@@ -57,23 +57,28 @@ for family in ["INV", "BUF"]:
         )
 
 
-# Global-clock buffers, reserved for explicit instantiation rather than CTS.
-for strength in CLOCK_BUFFER_STRENGTHS:
-    add_cell(
-        name=f"CLKBUF_X{strength}",
-        family="CLKBUF",
-        kind="combinational",
-        strength=strength,
-        sites=2 + strength,
-        inputs=["A"],
-        outputs=["Y"],
-        functions={"Y": "A"},
-        clock="A",
-        clock_outputs=["Y"],
-        clock_buffer=True,
-        dont_use=True,
-        delay_ns=0.020,
-    )
+# Clock devices are reserved for explicit instantiation and CTS.  They are
+# marked dont_use and omitted from the ABC synthesis Liberty views.
+for family, function, device_flag in [
+    ("CLKBUF", "A", "clock_buffer"),
+    ("CLKINV", "!A", "clock_inverter"),
+]:
+    for strength in CLOCK_BUFFER_STRENGTHS:
+        add_cell(
+            name=f"{family}_X{strength}",
+            family=family,
+            kind="combinational",
+            strength=strength,
+            sites=2 + strength,
+            inputs=["A"],
+            outputs=["Y"],
+            functions={"Y": function},
+            clock="A",
+            clock_outputs=["Y"],
+            **{device_flag: True},
+            dont_use=True,
+            delay_ns=0.020,
+        )
 
 
 # Multi-input logic gates.
@@ -304,6 +309,7 @@ for test_enable in [False, True]:
             clock="CLK",
             enable="EN",
             test_enable="TE" if test_enable else None,
+            dont_use=True,
             delay_ns=0.030,
             setup_ns=0.025,
             hold_ns=0.010,

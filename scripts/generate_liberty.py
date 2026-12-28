@@ -17,6 +17,14 @@ corner_items = corners["corners"]
 abc_excluded_families = set(
     corners.get("abc_exclude_families", [])
 )
+# Never expose clock infrastructure to technology mapping, even if a corner
+# metadata file is edited or replaced.
+abc_excluded_families.update({
+    "CLKBUF",
+    "CLKINV",
+    "ICG",
+    "ICGT",
+})
 
 SLEWS = [0.010, 0.025, 0.050, 0.100, 0.200]
 LOADS = [0.001, 0.005, 0.010, 0.025, 0.050]
@@ -26,6 +34,14 @@ lines = []
 
 def emit(text="", level=0):
     lines.append("    " * level + text)
+
+
+def is_clock_device(cell):
+    return (
+        cell.get("clock_buffer", False)
+        or cell.get("clock_inverter", False)
+        or cell["kind"] == "clock_gating"
+    )
 
 
 def numbers(values):
@@ -50,7 +66,7 @@ def table(name, template, xs, ys, function, level):
 def delay_tables(cell, level, corner):
     d = cell["delay_ns"]
     x = cell["strength"]
-    clock_buffer = cell.get("clock_buffer", False)
+    clock_device = is_clock_device(cell)
     delay_scale = corner["liberty"]["delay_scale"]
     transition_scale = corner["liberty"]["transition_scale"]
 
@@ -69,7 +85,7 @@ def delay_tables(cell, level, corner):
         SLEWS,
         LOADS,
         lambda s, c: delay_scale * (
-            (d if clock_buffer else 0.9 * d)
+            (d if clock_device else 0.9 * d)
             + 0.15 * s
             + 1.2 * c / x
         ),
@@ -93,7 +109,7 @@ def delay_tables(cell, level, corner):
         SLEWS,
         LOADS,
         lambda s, c: transition_scale * (
-            (0.008 if clock_buffer else 0.007)
+            (0.008 if clock_device else 0.007)
             + 0.35 * s
             + 1.5 * c / x
         ),
@@ -126,7 +142,7 @@ def constraint_tables(base, level, corner):
 def timing_sense(cell, pin, output):
     family = cell["family"]
 
-    if family == "INV":
+    if family in ("INV", "CLKINV"):
         return "negative_unate"
 
     if family in ("BUF", "CLKBUF"):
@@ -171,7 +187,7 @@ def input_capacitance(cell, pin, corner):
 
 
 def base_leakage(cell):
-    if cell.get("clock_buffer", False) or cell["kind"] == "clock_gating":
+    if is_clock_device(cell):
         return float(cell["strength"])
 
     inputs = max(1, len(cell["inputs"]))
@@ -263,7 +279,7 @@ def render_library(corner, library_cells, suffix=""):
             emit(f"pg_type : {pg_type};", 3)
             emit("}", 2)
 
-        if cell.get("clock_buffer", False):
+        if cell.get("clock_buffer", False) or cell.get("clock_inverter", False):
             emit("is_clock_cell : true;", 2)
 
         leakage = (
@@ -363,7 +379,7 @@ def render_library(corner, library_cells, suffix=""):
 
             emit(f'function : "{function}";', 3)
 
-            if cell.get("clock_buffer", False) or kind == "clock_gating":
+            if is_clock_device(cell):
                 related = cell["clock"]
                 energy = (
                     0.001
