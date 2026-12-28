@@ -56,6 +56,16 @@ The Python build regenerates LEF, all Liberty corners, Verilog, RC files,
 PDN scripts, and KLayout technology, then runs cell-area, pin-access, and
 RC checks.
 
+The optional cell-equivalence suite uses Yosys to compare every logical
+behavioral model with an independently generated reference:
+
+```sh
+python3 scripts/check_cell_equivalence.py --yosys /usr/bin/yosys
+```
+
+It covers all 286 logical cells, including scan flops, enabled flops,
+multi-bit flops, adders, MUX8 functions, and integrated clock gates.
+
 ## Side synthesis
 
 `scripts/side_synthesis.py` runs a representative RTL block through Yosys
