@@ -51,9 +51,8 @@ controls when necessary. For example:
 ```
 
 Clock inverters must be used in pairs on a root-to-sink clock path to
-preserve polarity; Qflow CTS automatically inserts inverter pairs when
-clock inverters are selected. The ordinary `BUF_X*` cells remain available
-to synthesis for signal fanout.
+preserve polarity. The ordinary `BUF_X*` cells remain available to
+synthesis for signal fanout.
 
 ### Explicit supplies and synthetic internal power
 
