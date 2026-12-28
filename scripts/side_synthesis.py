@@ -122,6 +122,8 @@ dfflibmap -liberty "{liberty}"
 abc -liberty "{liberty}"
 setundef -zero
 hilomap -singleton -hicell TIEHI_X1 Y -locell TIELO_X1 Y
+read_liberty -lib "{liberty}"
+hierarchy -check -top side_synthesis
 clean
 check -assert
 write_json "{mapped_json}"
