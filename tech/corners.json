@@ -1,6 +1,9 @@
 {
     "technology": "edu14",
     "nominal": "tt_025C_0v80",
+    "abc_exclude_families": [
+        "MUX8"
+    ],
     "corners": [
         {
             "name": "tt_025C_0v80",

@@ -40,6 +40,11 @@ Each corner has a Liberty file and a matching wire RC model:
 The source of truth is `tech/corners.json`. `rc.json` and `rc.tcl` remain
 as nominal-corner aliases for compatibility.
 
+Yosys and ABC consume the companion
+`edu14_sc__<corner>__abc.lib` views. These views omit the MUX8 family,
+which triggers a crash in current standalone ABC builds. The full Liberty
+library retains MUX8 cells for OpenSTA and explicit instantiation.
+
 ## Build and verify
 
 ```sh

@@ -93,13 +93,18 @@ def main():
     results = {}
 
     for corner in corners:
-        liberty = (
+        full_liberty = (
             ROOT / "libs.ref/edu14_sc/lib"
             / f"edu14_sc__{corner}.lib"
         )
+        liberty = (
+            ROOT / "libs.ref/edu14_sc/lib"
+            / f"edu14_sc__{corner}__abc.lib"
+        )
 
-        if not liberty.is_file():
-            raise FileNotFoundError(liberty)
+        for path in (full_liberty, liberty):
+            if not path.is_file():
+                raise FileNotFoundError(path)
 
         corner_dir = output / corner
         corner_dir.mkdir(parents=True, exist_ok=True)
@@ -153,6 +158,7 @@ stat
         }
 
         results[corner] = {
+            "full_liberty": str(full_liberty),
             "liberty": str(liberty),
             "total_cells": sum(distribution.values()),
             "cell_distribution": dict(

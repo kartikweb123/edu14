@@ -12,7 +12,11 @@ cells = json.loads(
 
 corners = json.loads(
     (ROOT / "tech/corners.json").read_text()
-)["corners"]
+)
+corner_items = corners["corners"]
+abc_excluded_families = set(
+    corners.get("abc_exclude_families", [])
+)
 
 SLEWS = [0.010, 0.025, 0.050, 0.100, 0.200]
 LOADS = [0.001, 0.005, 0.010, 0.025, 0.050]
@@ -174,14 +178,14 @@ def base_leakage(cell):
     return 0.05 * cell["strength"] * (1 + 0.10 * inputs)
 
 
-def render_library(corner):
+def render_library(corner, library_cells, suffix=""):
     global lines
     lines = []
 
     name = corner["name"]
     voltage = corner["voltage"]
     temperature = corner["temperature_c"]
-    emit(f"library (edu14_sc__{name}) {{")
+    emit(f"library (edu14_sc__{name}{suffix}) {{")
 
     attributes = [
         "technology (cmos);",
@@ -240,7 +244,7 @@ def render_library(corner):
 
     count = 0
 
-    for cell in cells:
+    for cell in library_cells:
         kind = cell["kind"]
 
         if kind == "physical":
@@ -416,13 +420,33 @@ def render_library(corner):
 
 
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-expected = sum(cell["kind"] != "physical" for cell in cells)
+logical_cells = [
+    cell for cell in cells if cell["kind"] != "physical"
+]
+abc_cells = [
+    cell
+    for cell in logical_cells
+    if cell["family"] not in abc_excluded_families
+]
 
-for corner in corners:
-    count, text = render_library(corner)
-    assert count == expected
+for corner in corner_items:
+    count, text = render_library(corner, logical_cells)
+    assert count == len(logical_cells)
     output = OUTPUT_DIR / f"edu14_sc__{corner['name']}.lib"
     output.write_text(text)
     print(f"Generated {count} Liberty cells: {output}")
+
+    abc_count, abc_text = render_library(
+        corner,
+        abc_cells,
+        suffix="__abc",
+    )
+    assert abc_count == len(abc_cells)
+    abc_output = (
+        OUTPUT_DIR
+        / f"edu14_sc__{corner['name']}__abc.lib"
+    )
+    abc_output.write_text(abc_text)
+    print(f"Generated {abc_count} ABC-safe cells: {abc_output}")
 
 print("EDU14 LIBERTY GENERATION PASS")
